@@ -1,0 +1,4 @@
+mujoco==4.2.0
+onnxruntime==1.32.0
+numpy==2.5.5
+cma==4.6.0
