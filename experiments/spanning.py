@@ -5,6 +5,7 @@
   python spanning.py edit | command <session> <situation> '<json>'  the one tool of a session
   python spanning.py seeds                              the unseen starts, once, after every run has ended
   python spanning.py score [processes]                  E1, then E2 and E3
+  python spanning.py show                               the tables of analyse.py and follow_up.py for the repaired tasks; decide.py takes the decisions
 """
 import os, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -86,6 +87,11 @@ def score_all(n):
     lab.pool(score.one, todo("e1") + todo("e1a"), n); follow_up.score(n); lab.pool(score.one, todo("e2") + todo("e3") + todo("e3m"), n)
 
 
+def show():
+    import analyse
+    analyse.e1(), analyse.e2(), analyse.e3(); lab.save(lab.OUT / "tables.json", analyse.OUT); print("\nCommands and weights, repaired tasks only. The decisions are in decide.py."); follow_up.show()
+
+
 if __name__ == "__main__":
     what, rest = sys.argv[1], sys.argv[2:]; n = int(rest[0]) if rest and rest[0].isdigit() else 8
     if what == "check": check()
@@ -94,4 +100,5 @@ if __name__ == "__main__":
     elif what in ("edit", "command"): sys.argv = [what, *rest]; (try_edit if what == "edit" else try_command).main()
     elif what == "seeds": draw()
     elif what == "score": score_all(n)
+    elif what == "show": show()
     else: raise SystemExit(__doc__)
