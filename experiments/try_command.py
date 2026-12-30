@@ -10,6 +10,9 @@ BOOK = lab.OUT / "E1/llm-command/sessions.json"
 ZERO = dict.fromkeys(space.COMMAND, 0.) | dict(forward=.2)
 
 
+CLOSED = lambda: False      # the runner of RULE-3.md closes its sessions once the scoring starts are drawn
+
+
 def opened(): return json.loads(BOOK.read_text()) if BOOK.exists() else {}
 
 
@@ -31,18 +34,21 @@ def read(raw):
     return {k: float(x[k]) for k in space.COMMAND}, why
 
 
-if __name__ == "__main__":
+def main():
     if len(sys.argv) != 4: raise SystemExit(__doc__)
     if sys.argv[1] == "open":
         situation, run = sys.argv[2], int(sys.argv[3]); assert situation in lab.SITUATIONS and run in range(5); BOOK.parent.mkdir(parents=True, exist_ok=True); known = opened()
         if any((k["situation"], k["run"]) == (situation, run) for k in known.values()): raise SystemExit("this session was handed out already")
-        session = secrets.token_hex(4); lab.save(BOOK, known | {session: dict(situation=situation, run=run)}); print(text(situation, session)); raise SystemExit
+        session = secrets.token_hex(4); lab.save(BOOK, known | {session: dict(situation=situation, run=run)}); print(text(situation, session)); return
     session, situation, raw = sys.argv[1:]; known = opened()
     if session not in known or known[session]["situation"] != situation: raise SystemExit("refused: unknown session or wrong situation")
     run = known[session]["run"]; x, why = read(raw)
     with (BOOK.parent / f"f-{situation}-{run}.jsonl").open("a+") as log:
         fcntl.flock(log, fcntl.LOCK_EX); log.seek(0); tries = [json.loads(t) for t in log.read().splitlines()]
-        if len(tries) >= TRIES or (lab.OUT / f"E1/score/f-{situation}-{run}.json").exists(): raise SystemExit("refused: the 60 tries are used up or the session is closed")
+        if len(tries) >= TRIES or CLOSED() or (lab.OUT / f"E1/score/f-{situation}-{run}.json").exists(): raise SystemExit("refused: the 60 tries are used up or the session is closed")
         rows = space.run_command(x, situation, lab.practice("f", situation, session, len(tries))); s = lab.summary(rows)
         tries.append(dict(x=list(x.values()), why=why, **s, starts=lab.table(rows))); log.write(json.dumps(tries[-1], separators=(",", ":")) + "\n"); log.flush()
     b = lab.best(tries); print(f"try {len(tries)}: {line(s, situation)}\ntries left: {TRIES - len(tries)}\nbest so far: try {b + 1}, {line(tries[b], situation)}")
+
+
+if __name__ == "__main__": main()
