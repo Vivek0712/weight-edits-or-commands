@@ -1,0 +1,484 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,multirow}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem,titlesec,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\bibliographystyle{plainnat}
+\graphicspath{{figures/}}
+\setlist{itemsep=1pt,parsep=1pt,topsep=3pt}
+\titlespacing*{\paragraph}{0pt}{1.2ex plus .3ex}{.8em}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\input{numbers}
+\def\dropsign#1#2\relax{#2}\newcommand{\nosign}[1]{\expandafter\dropsign#1\relax}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{16pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\hypersetup{pdftitle={Edit the Weights or Send a Command? Language-Model Edits to a Biped Walking Policy},pdfauthor={Vivek Raja P S}}
+
+\title{Edit the Weights or Send a Command?\\Language-Model Edits to a Biped Walking Policy}
+\author{Vivek Raja P S\thanks{AWS AI Hero.}\\[2pt]
+Independent Researcher\\ \texttt{vivekraja98@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Large language models (LLMs) can adapt trained robot policies by editing their weights. We ask when such edits are needed and what the LLM adds, in simulation, on the walking policy of a small biped that must pass under a bar, step over a sill and withstand a shove. An edit changes the first and last layers in closed form and is set by 11 physically meaningful numbers. With at most 60 tries of 10 starts, edits proposed by an LLM passed \BarEditsMean, \SillEditsMean{} and \ShoveEditsMean\% of unseen starts. These rates exceed the better of random search and CMA-ES in the same space by \nosign{\BarEditsMinusSearch}, \nosign{\SillEditsMinusSearch} and \nosign{\ShoveEditsMinusSearch} points (all 95\% intervals above 0). With the policy's own commands instead, the LLM passed \BarLLMCmdsMean{} and \SillLLMCmdsMean\% at the bar and the sill, but \ShoveLLMCmdsMean\% under the shove, mostly by leaving the line. Hiding each pose change from the network's inputs mattered: without it, a fixed bar edit fell from \BarCompFull{} to \BarCompNone. Every LLM pass under the bar touched the floor with more than the feet. We repeated the bar and sill experiments under a revised plan after finding a fault in the first obstacles. The results suggest trying commands first and editing weights where commands cannot express the movement.
+\end{abstract}
+
+\section{Introduction}
+
+A trained walking policy meets situations for which it was not trained, such as a bar lower than the robot, a step higher than its feet lift, or a push from the side. The usual remedies are further training or a policy that was trained with adjustable behavior from the start. Walk These Ways \citep{margolis2022walktheseways} is an example of the second: a quadruped policy accepts commands for body height, foot swing and stance width, and a person tunes them to crouch, climb and brace.
+
+A third route has appeared recently. LLMs can read and write the weights of small networks \citep{takehi2026sparks}. EDIT \citep{cho2026edit} applied this to robot control: without gradients, an LLM restored locomotion after sensor and actuator faults in simulation, and produced motions for which the policies had not been trained, in simulation and on a real quadruped. WorldEdit \citep{luo2026worldedit} used agents that write short edit programs for a quadruped policy, and AgentMimic \citep{chen2026agentmimic} moved humanoid controllers to another robot by editing their weights.
+
+Two questions remain open for such edits. The first is whether the weights have to change at all. A policy already has command inputs, and a suitable command may solve the task. The second is what the LLM contributes. If a few physically meaningful numbers suffice to change a gait, a plain optimizer may find them too, since random search is competitive on simulated locomotion with linear policies \citep{mania2018simple}. We are not aware of a study on legged robots that compares an LLM with model-free search in the same small edit space, at the same limit on rollouts, and with the policy's own commands as a baseline.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_strip}
+\caption{\textbf{The three situations.} Unedited walk (top) and a fixed edit from earlier experiments (bottom), from one practice start and at equal times. Each unedited walk fails here and each edit passes, although the pass under the bar also touches the floor with a part other than the feet. The bar and the sill span the whole way. The images are drawn by the simulator and show its collision shapes, with the head in yellow, the feet in blue and obstacles in orange. Robot shapes by Pollen Robotics, CC BY-NC-SA 4.0; this figure is under the same license.}
+\label{fig:strip}
+\end{figure}
+
+We make this comparison for a simulated biped of about \Mass~kg in three situations (\cref{fig:strip}). An LLM and two search methods choose the same 11 numbers, which define changes to the first and last layers of an otherwise frozen network. An LLM and a random search also choose the 13 command inputs of the unedited policy. Each run may use up to 600 practice rollouts, and the policy it returns is scored on 200 unseen starts. Our findings are as follows.
+\begin{itemize}
+\item \textbf{The LLM found better edits than search within this budget.} Its edits passed \BarEditsMean\% (bar), \SillEditsMean\% (sill) and \ShoveEditsMean\% (shove) of unseen starts, more than the better of random search and CMA-ES in all three situations. On the sill, a variant of CMA-ES without compensation came closer, and the lead over it is not shown.
+\item \textbf{Weight edits helped where commands could not express the movement.} Commands never passed the bar and passed at most \SillLLMCmdsMean\% on average at the sill. Under the shove they did as well as weight edits or better, although they mostly left the line.
+\item \textbf{Compensation matters for fixed edits.} Our pose edits shift a joint and hide the shift from the network. Without the hiding, three fixed edits lost \nosign{\SillCompNoneCost} to \nosign{\BarCompNoneCost} points. It did not help CMA-ES at the sill or under the shove, where the search could adapt to its absence.
+\end{itemize}
+
+\paragraph{Scope.} The study covers one robot, one base policy and one LLM, in simulation only. We do not propose a new way to edit weights in general, and crouching, high steps and wide stances are known behaviors.
+
+\section{Related work}
+
+\paragraph{LLMs that edit policy weights.} In EDIT \citep{cho2026edit}, the LLM sees the weights and the state-action history and may change every layer. An earlier version of that paper \citep{cho2026editv1} reports that repairs of faults closely match the analytic inverse of the fault, and that most repairs of joint angle offsets change biases only. The operators we use belong to the same family as those of WorldEdit \citep{luo2026worldedit} and AgentMimic \citep{chen2026agentmimic}, so a small, readable set of edits is not new. Related work edits vision-language-action policies \citep{koterov2026patch,zhang2026debug,abbas2026distilling,coelho2026targeted,li2026alter}, behavior cloning policies \citep{stranghoner2026repairing}, driving policies \citep{li2026drivesurgeon} and the steering network of a real tractor \citep{oksanen2026tractor}. We hold the edit space fixed and vary who searches it, and we score a pass rate over many unseen starts for tasks with an obstacle or a disturbance.
+
+\paragraph{How much needs an LLM?} Yao \citep{yao2026fwsp} asks this question for weight-space programming in general and reports that closed-form edits match or exceed published agents on several benchmarks. Other studies examine capabilities and limits \citep{marasini2026weightbench,kundu2026samefix,hu2026exploring,sharifizarchi2026webench}, and one finds that nearly all accepted repairs lie in the output layer \citep{schmeisser2026diagnosis}. For legged robots, EDIT includes search over the raw weights of the output layer, a different space from the one its LLM uses. WorldEdit replaces its agents with random programs in the same language, inside a pipeline with a learned world model, and finds that these do as well when only the dynamics change. It also runs CMA-ES on the weights of the last layer (3,084 parameters), again a different space from that of its agents. Our search methods use the same 11 numbers as the LLM and need only rollouts.
+
+\paragraph{Black-box policy search.} Evolution strategies such as CMA-ES \citep{hansen2001cma} and random search \citep{mania2018simple} need only scores. Prompted Policy Search \citep{zhou2025props} lets an LLM propose policy parameters from returns and text, and is the closest ancestor of our loop.
+
+\paragraph{Commands, residuals and small adapters.} Policies can be trained to accept behavior commands \citep{margolis2022walktheseways}. Our base policy accepts velocity, head pose and small trunk offsets, but no crouch, foot height or stance width. Residual policies add a learned correction to a fixed controller \citep{johannink2019residual,silver2018rpl}, and a pose edit is a constant residual. Neural-Fly \citep{oconnell2022neuralfly} updates only linear coefficients on fixed features, and other work trains small adapters on legged robots \citep{daneshmand2026slowrl,tsuruhara2026shoes}. We use no gradients. Legged robots can also adapt to damage or changed conditions by search over prepared behaviors \citep{cully2015robots} or by inference from history \citep{kumar2021rma,kumar2022arma}; we make no claim about faults.
+
+\paragraph{LLMs elsewhere in robot control.} LLMs write rewards \citep{ma2024eureka,yu2023language,xie2024text2reward,ma2024dreureka} or programs over skills \citep{liang2023cap}, or act as the controller \citep{wang2023prompt}. In our study the LLM is not used while the robot moves. Singh and Makhabel \citep{singh2026microduck} trained language-guided walking for the same robot.
+
+\section{Robot, policy and situations}
+\label{sec:setup}
+
+\paragraph{Robot and simulator.} MicroDuck \citep{microduck2026robot} is an open biped, 27 to 28~cm tall when it walks. We use MuJoCo \citep{todorov2012mujoco} with a public simulation of its servos and control loop \citep{cali2026quack}, which includes a published servo friction model \citep{duclusaud2025bam}. Control runs at 50~Hz and physics at 200~Hz. The policy output $a$ sets joint targets $q_0+s\,a$, with default pose $q_0$ and $s=0.9$ while walking. \Cref{app:impl} lists further settings.
+
+\paragraph{Base policy.} The base is a published walking policy \citep{cali2026walk}. Its file holds several networks, which are blended by commanded speed; at the speeds used here only the walking network drives the joints, and only this network is edited. Around the networks, the file remaps the velocity command, integrates the yaw rate to hold the heading, and at low speed adds a fixed hip-roll oscillation of amplitude 0.3 in units of the action (0.27~rad at the joint target). We leave these parts unchanged. The walking network maps an input $x\in\mathbb{R}^{65}$ to $a\in\mathbb{R}^{15}$ through three hidden layers of 512, 256 and 128 ELU units $\phi$, with \WalkParameters{} parameters:
+\begin{equation}
+h_1=\phi\bigl(W_1\,\Sigma^{-1}(x-\mu)+b_1\bigr),\quad h_2=\phi(W_2h_1+b_2),\quad h_3=\phi(W_3h_2+b_3),\quad \pi(x)=W_4h_3+b_4,
+\end{equation}
+where $\mu$ and $\Sigma=\mathrm{diag}(\sigma)$ are stored normalization constants. The input holds body angular rate, gravity direction, joint angles relative to $q_0$, joint speeds, the previous action, and the commands: three for velocity and ten for head and body pose. The last input is a mouth command, which we leave alone.
+
+\paragraph{Situations.} Each start begins with 1.5~s of standing on the unedited policy, followed by the walk under test and 1~s of standing. Starts differ in heading ($\pm4$ degrees), joint angles ($\pm0.05$~rad) and motor delay.
+\begin{itemize}
+\item \textbf{Bar.} A solid bar hangs 19~cm above the floor, 41 to 49~cm ahead. A pass requires both feet to get 25~cm past the bar within 14~s, without touching it.
+\item \textbf{Sill.} A sill 20~mm high and 3~cm long lies 36 to 44~cm ahead. The unedited walk lifts its feet about \FootLift~mm. A pass requires both feet to get 15~cm past the sill within 12~s. Touching it is allowed.
+\item \textbf{Shove.} The trunk receives a sideways impulse of 0.6~N\,s over 0.1~s, from a random side, 2.5 to 3.3~s after the walk begins. A pass requires at least 40~cm of forward progress in 8~s.
+\end{itemize}
+In every situation, a pass also requires that the robot never falls and is upright at the end. These criteria allow any part of the robot to touch the floor and do not ask it to stay on the line. We therefore report two second readings. In the \emph{feet-only} reading, a pass counts only if nothing but the feet touches the floor after the walk has begun. In the \emph{on-line} reading, it counts only if the walk ends within 30~cm to the side of where it began.
+
+\section{Weight edits}
+\label{sec:edits}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_method}
+\caption{\textbf{An edit changes the first and last layers of the walking network and leaves the middle layers alone.} Blue: the 11 numbers and the weights they change. The forward speed is a command and changes no weight. After each try of 10 new practice starts, the proposer receives a summary and chooses again. The two methods that search over commands set the 13 command inputs instead and leave all weights alone.}
+\label{fig:method}
+\end{figure}
+
+\paragraph{Two operators.} Let $p(j)$ and $l(j)$ be the inputs that carry the angle and the previous action of joint $j$. A \emph{swing} edit scales the movement of joint $j$ by $\beta$ around a center $c$:
+\begin{equation}
+W_{4,j:}\leftarrow\beta\,W_{4,j:},\qquad b_{4,j}\leftarrow\beta\,(b_{4,j}-c)+c.
+\label{eq:swing}
+\end{equation}
+A \emph{pose} edit shifts joint $j$ by $\delta$~rad and compensates the two inputs that report the shift:
+\begin{equation}
+b_{4,j}\leftarrow b_{4,j}+\frac{\delta}{s},\qquad
+b_1\leftarrow b_1-\eta_p\,W_{1,:p(j)}\,\frac{\delta}{\sigma_{p(j)}}-\eta_l\,W_{1,:l(j)}\,\frac{\delta}{s\,\sigma_{l(j)}},
+\label{eq:pose}
+\end{equation}
+with $\eta_p=\eta_l=1$. The ablation sets the \emph{angle term} $\eta_p$, the \emph{previous-action term} $\eta_l$ or both to 0.
+
+\paragraph{What the compensation does.} If the joint tracks its shifted target as well as it tracked the original one, its angle input rises by $\delta$ and its previous action by $\delta/s$. \Cref{eq:pose} subtracts both, so the network receives the inputs it would have received without the shift and keeps walking around a new posture. This is the same as changing the default angle $q_{0,j}$. The equivalence is exact for the controller but not for the robot: the new posture also changes the gravity direction, angular rate, load and foot contact, which are not compensated. Whether compensation helps is therefore an empirical question. In AgentMimic, hiding an ankle offset from the previous action removed the benefit of that offset \citep{chen2026agentmimic}.
+
+\paragraph{The edits are affine.} Any sequence of these operators gives a policy of the form
+\begin{equation}
+\pi'(x)=M\,\pi(x+d)+e,
+\label{eq:affine}
+\end{equation}
+with a diagonal matrix $M$ and constant vectors $d$ and $e$. The weights do change, and the result is a file of the original size, but wrapping the unchanged network would give the same behavior. The number of changed parameters is thus misleading: a pose edit of one joint changes 513 parameters and has one free number.
+
+\paragraph{Shared edit space.} All methods that edit weights choose the same 11 numbers: pose shifts of hip roll, hip pitch, knee, ankle, neck pitch and head pitch, each within $\pm1.5$~rad; swing factors of hip roll, hip pitch, knee and ankle, each from 0.5 to 2; and the forward speed command, from 0.1 to 0.4~m/s. Leg values are mirrored between left and right. In this space, swings are applied before poses, so that shift and compensation agree. The centers $c$ are the mean actions of the unedited walk on flat ground, measured once on practice starts. We designed this space after earlier experiments had shown that such edits can pass the three situations (\cref{app:narrow}), and it contains the fixed edits for the bar and the shove from those experiments. This favors all methods that use the space.
+
+\section{Experimental protocol}
+\label{sec:protocol}
+
+\subsection{Methods compared}
+
+One \emph{try} is one choice of numbers, tested on 10 new practice starts. One \emph{run} has at most 60 tries, or 600 rollouts. Every method ranks tries by the number of passes and then by median forward distance, and a run returns its best try, the earliest in case of a tie.
+\begin{itemize}
+\item \textbf{LLM, weight edits.} Claude Opus 5.6 \citep{anthropic2026opus}, in a fresh session with a fixed prompt, chooses the 11 numbers. The prompt describes the robot, the situation, the pass criterion, and the meaning and direction of each number. After each try, a tool prints how many starts passed, fell and touched the obstacle, and the median distances forward and sideways. The LLM sees no weights and no trajectories. It may stop early. Five sessions per situation.
+\item \textbf{Random search, weight edits.} Uniform draws from the edit space. 20 runs per situation.
+\item \textbf{CMA-ES, weight edits.} CMA-ES \citep{hansen2001cma,hansen2026pycma} starts at the unedited walk, with a step size of 0.25 of each half-range and the default population of 11. The budget ends in the sixth generation. 20 runs.
+\item \textbf{CMA-ES, no compensation.} The same, with $\eta_p=\eta_l=0$. It tests the compensation when the search can adapt to its absence. 20 runs.
+\item \textbf{Random search, commands.} Uniform draws over the 13 command inputs of the unedited policy. Forward speed has the range above, and the other inputs have the ranges of the robot's public training configuration \citep{microduck2026rl}, which allow only $\pm5$~mm of trunk offset. 20 runs.
+\item \textbf{LLM, commands.} As the LLM with weight edits, but with the 13 command inputs and a prompt that explains them. Five sessions.
+\end{itemize}
+The comparison between the LLM and search is one of whole procedures, not of optimizers. The LLM reads a description of the robot and of the direction in which each number moves it, and receives up to five numbers per try (four under the shove, which has no obstacle). The searches use only the rank of each try.
+
+\subsection{Scoring and analysis}
+
+\paragraph{Main measure.} Each returned policy is scored once on 200 unseen starts, which are the same for all methods in a situation. They were drawn from the operating system's random source and come from a different number range than the practice starts. The measure is the mean pass rate over runs. Intervals are 95\% percentile bootstrap intervals over runs (10,000 draws).
+
+\paragraph{Planned statements.} The analysis plan contains four statements: (1) the LLM with weight edits exceeds the better of random search and CMA-ES in the same space; (2) for the LLM, weight edits exceed commands; (3) the LLM with weight edits exceeds random search over commands; and (4) in the command space, the LLM exceeds random search. A statement counts as shown if the interval of the difference lies above 0 in at least two of the three situations. For statement 1, the better search method is chosen again in each bootstrap draw. The 12 intervals are not adjusted for multiple comparisons. The second readings lead to no decision.
+
+\paragraph{Ablation.} Three fixed edits from our earlier experiments, one per situation, are scored on 500 unseen starts with full compensation, with neither term, and with one term only. The compensation \emph{matters} for an edit if the lower 95\% limit of full minus none, from a paired bootstrap over starts, is above 10 points.
+
+\paragraph{Changed physics.} Four policies per situation are scored on 300 unseen starts in each condition: the fixed edit, the unedited walk at its best speed, and the policies with the median unseen score among the LLM sessions with weight edits and among the CMA-ES runs. The conditions are sensor noise of the size used in the public training configuration, trunk mass changed by $\pm20\%$, friction of 0.5 and 1.2 times the nominal value, and a fixed motor delay of 15 or 45~ms instead of a random 15 to 30~ms.
+
+\subsection{A fault in the first version of the tasks}
+\label{sec:fault}
+
+The experiments were run in stages, and the order matters for how the results should be read. The first plan covered every method except the LLM with commands. That method was added in a second plan, after the first scores were known. In the first version of the simulation, the bar and the sill were only 80~cm wide. Several LLM sessions with commands found that the robot could walk around the end, and said so in their reports. The stored results then showed that all passes of the command search at the bar ended more than 30~cm to the side, and that \NarrowSillCmdsUntouched\% of its passes at the sill never touched the sill.
+
+We repaired both obstacles by making them 10~m wide and changed nothing else, except for one sentence in the prompt that says there is no way around. A third plan, written after these findings and before any repaired run, contains the four statements above. All bar and sill experiments were then repeated from the start, with new sessions, searches, practice starts and unseen starts. The shove has no obstacle and was not run again. Its scores were known when the third plan was written, except those of the LLM with commands, whose session reports had been read.
+
+Statement 3 was labeled post hoc in the second plan and became a planned statement in the third. For the shove, the outcomes of statements 1 and 3 were already known at that point, so for these two statements only the bar and the sill are new tests.
+
+The repair changed two conclusions. With the narrow obstacles, commands scored higher than weight edits for the LLM in all three situations, so statement 2 was not shown. Statement 3 held only at the bar and was not shown either. The main text reports only the repaired bar and sill, and \cref{app:narrow} gives the results with the narrow ones. Each plan was fixed before the new scores that it called for. None was registered externally.
+
+\paragraph{Conduct of the sessions.} The 30 LLM sessions used \SessionTriesAll{} tries in total, between \SessionTriesFewest{} and \SessionTriesMost{} each. Apart from reading the prompt, their logs show no use of tools other than the one provided. The prompt asks for one call at a time, but every session sent between \ExtraCallsFewest{} and \ExtraCallsMost{} extra calls in parallel. This gives less feedback per try and no additional tries. The sessions ran inside a coding assistant that can load standing notes about the author's projects. Each session was told to ignore any such notes. The logs do not contain the assistant's system text, so we cannot fully exclude that notes were present; nothing that the logs show the sessions receiving names or describes an earlier edit. All sessions are included.
+
+\section{Results}
+
+\subsection{LLM and search in the same edit space}
+\label{sec:search}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_runs}
+\caption{\textbf{LLM edits are consistently good, search results vary widely, and commands do well only under the shove.} Each mark is the returned policy of one run, scored on 200 unseen starts. Black marks show the mean over runs with its 95\% bootstrap interval. Methods above the line edit weights, and those below it set commands. Open marks show runs without compensation or without weight edits. There are five sessions for each LLM method and 20 runs for each search.}
+\label{fig:runs}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Planned comparisons,} in percentage points, with 95\% bootstrap intervals over runs. Search is the better of random search and CMA-ES with weight edits, which is CMA-ES in all three situations. The last rows give the number of intervals above 0 and the outcome under the criterion of two in three. Intervals come from separate bootstrap draws, so the limits of equal differences can differ by 0.1.}
+\label{tab:contrast}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & (1) LLM edits & (2) LLM edits & (3) LLM edits & (4) LLM commands \\
+Situation & minus search & minus LLM commands & minus command search & minus command search \\
+\midrule
+\RowsContrast
+\midrule
+Above 0 & \DecisionEditsSearchCount & \DecisionEditsLLMCmdsCount & \DecisionEditsCmdsCount & \DecisionLLMCmdsCmdsCount \\
+Outcome & \DecisionEditsSearch & \DecisionEditsLLMCmds & \DecisionEditsCmds & \DecisionLLMCmdsCmds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\textbf{Results of all methods.} Mean pass rate (\%) of the returned policies on 200 unseen starts, with 95\% bootstrap interval over runs, and the same rate in the two second readings. The last columns give the number of runs with at least 80\% on unseen starts, the mean number of practice rollouts used, the number of runs in which some try passed 8 of 10 practice starts, and the median rollouts until then.}
+\label{tab:search}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & & & Feet & On & Runs & Rollouts & \multicolumn{2}{c}{First 8 of 10} \\
+\cmidrule(l){9-10}
+Situation & Method & Runs & Pass rate & only & line & $\geq80\%$ & used & runs & rollouts \\
+\midrule
+\RowsSearch
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_search}
+\caption{\textbf{The LLM finds good edits early.} Best practice score so far, of 10 starts, against practice rollouts used, as the mean over runs. A session that stopped early keeps its best score. At the bar, both command methods stay at 0. Under the shove, both LLM methods reach 10 and their curves then coincide. Practice scores are optimistic for the selected try; \cref{tab:search} gives the unseen scores.}
+\label{fig:search}
+\end{figure}
+
+Edits proposed by the LLM passed \BarEditsMean\% of unseen starts at the bar \BarEditsCI, \SillEditsMean\% at the sill \SillEditsCI{} and \ShoveEditsMean\% under the shove \ShoveEditsCI. CMA-ES, the better of the two searches in every situation, reached \BarCMAMean, \SillCMAMean{} and \ShoveCMAMean\% (\cref{fig:runs,tab:search}). The differences are \BarEditsMinusSearch{} points \BarEditsMinusSearchCI, \SillEditsMinusSearch{} \SillEditsMinusSearchCI{} and \ShoveEditsMinusSearch{} \ShoveEditsMinusSearchCI, so statement 1 is \DecisionEditsSearch{} (\cref{tab:contrast}). In the feet-only reading, the lead remains at the sill (\SillEditsMinusSearchStrict{} \SillEditsMinusSearchStrictCI) and under the shove (\ShoveEditsMinusSearchStrict{} \ShoveEditsMinusSearchStrictCI), but there is none at the bar, where almost no pass of any method is on the feet alone (\cref{tab:second}).
+
+The advantage lies in consistency and speed. The lowest LLM session passed \BarEditsLowest, \SillEditsLowest{} and \ShoveEditsLowest\%, whereas single CMA-ES runs ranged from \BarCMALowest{} to \BarCMAHighest\% at the bar. At the bar and the sill, the best search runs were at least as good as the best sessions: at the sill, \SillCMAEightyRuns{} of 20 CMA-ES runs reached 80\%, and the best passed \SillCMAHighest\%, compared with \SillEditsHighest\% for the best session. Under the shove, the best CMA-ES run passed \ShoveCMAHighest\% and the best session \ShoveEditsHighest\%. The median session needed \BarEditsFirst, \SillEditsFirst{} and \ShoveEditsFirst{} rollouts to find a try with 8 of 10 passes. CMA-ES found one within 600 rollouts in \BarCMAFirstRuns, \SillCMAFirstRuns{} and \ShoveCMAFirstRuns{} of 20 runs. Its curves were still rising at the bar and the sill when the budget ended, and nearly flat under the shove (\cref{fig:search}), so the comparison holds for this budget and might change with a larger one.
+
+The result at the sill depends on which search is used for comparison. CMA-ES without compensation, which was planned as an ablation and not as a competitor, passed \SillCMANoCompMean\% there, more than with compensation. The lead of the LLM over it is \SillEditsMinusCMANoComp{} points \SillEditsMinusCMANoCompCI{} and is not shown (post hoc). Under the shove, where this variant also scored higher than CMA-ES with compensation, the lead is \ShoveEditsMinusCMANoComp{} points \ShoveEditsMinusCMANoCompCI, but in the feet-only reading it is \ShoveEditsMinusCMANoCompStrict{} \ShoveEditsMinusCMANoCompStrictCI{} (both post hoc).
+
+\subsection{Weight edits and commands}
+\label{sec:commands}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\textbf{The four statements in the two second readings,} in percentage points, with 95\% bootstrap intervals over runs. Columns as in \cref{tab:contrast}; for column 1, these readings were not planned. No decision rests on these values. In the feet-only reading at the bar nearly every score is 0, so these zeros are not evidence of equality.}
+\label{tab:second}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & (1) LLM edits & (2) LLM edits & (3) LLM edits & (4) LLM commands \\
+Situation & Reading & minus search & minus LLM commands & minus command search & minus command search \\
+\midrule
+\RowsSecondReadings
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bar and sill.} Commands did not get the robot under the bar. Neither the LLM nor the search passed a single unseen start with them, and no practice try passed either. The LLM sessions gave up after \BarLLMCmdsUsed{} rollouts on average, while the command search used the full budget with the same result. The likely reason is that the trunk commands cover only a few millimeters, whereas the robot must lower itself by 8 to 9~cm. At the sill, commands passed \SillLLMCmdsMean\% with the LLM and \SillCmdsMean\% with random search, and the lead of weight edits over commands for the LLM is \SillEditsMinusLLMCmds{} points \SillEditsMinusLLMCmdsCI. The interval stays above 0 in both second readings (\cref{tab:second}).
+
+\paragraph{Shove.} Here commands were at least as good. The LLM passed \ShoveLLMCmdsMean\% with commands, more than with weight edits (edits minus commands: \ShoveEditsMinusLLMCmds{} points \ShoveEditsMinusLLMCmdsCI). Random search over commands reached \ShoveCmdsMean\%, about the same as the LLM with weight edits (\ShoveEditsMinusCmds{} points \ShoveEditsMinusCmdsCI). In their reports, the sessions describe a turn combined with a sidestep in the opposite direction, which makes the robot walk in an arc. The criterion permits this, but the robot does not hold its course. Only \ShoveLLMCmdsLine\% of starts with LLM commands and \ShoveCmdsLine\% with command search both passed and ended within 30~cm of the line, compared with \ShoveEditsLine\% for LLM edits. No method was told to hold the line, so this shows what the returned policies do and not what commands could achieve if asked. In the feet-only reading, commands keep their advantage.
+
+Statement 2, that weight edits exceed commands for the LLM, is \DecisionEditsLLMCmds{} (\DecisionEditsLLMCmdsCount), as is statement 3 (\DecisionEditsCmdsCount). The exception is the shove in both cases.
+
+\paragraph{LLM and search over commands.} Statement 4 is also \DecisionLLMCmdsCmds{} (\DecisionLLMCmdsCmdsCount), but on weaker evidence. The interval at the sill only just excludes 0, at \SillLLMCmdsMinusCmds{} points \SillLLMCmdsMinusCmdsCI. It includes 0 in both second readings, and in the feet-only reading the difference changes sign, to \SillLLMCmdsMinusCmdsStrict{} \SillLLMCmdsMinusCmdsStrictCI. Under the shove the lead of \ShoveLLMCmdsMinusCmds{} points \ShoveLLMCmdsMinusCmdsCI{} reverses in the on-line reading.
+
+\subsection{Compensation}
+\label{sec:comp}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Fixed edits with parts of the compensation removed.} Passes of 500 unseen starts with Wilson 95\% interval \citep{wilson1927probable}; difference full minus variant in points, with paired bootstrap 95\% interval; and the numbers of starts passed only with full compensation and only by the variant.}
+\label{tab:comp}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Situation & Compensation & Passed & Pass rate (\%) & Full minus variant & Only full, only variant \\
+\midrule
+\RowsCompensation
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the three fixed edits, compensation matters under the planned criterion (\cref{tab:comp}). The bar edit passed \BarCompFull{} starts with it and \BarCompNone{} without it. The sill edit fell from \SillCompFullPct{} to \SillCompNonePct\% and the shove edit from \ShoveCompFullPct{} to \ShoveCompNonePct\%. Most of the effect comes from the angle term. Alone, it kept \BarCompAnglePct\% at the bar and \SillCompAnglePct\% at the sill, and under the shove it did slightly better than full compensation, with \ShoveCompAnglePct\%. The previous-action term alone never passed the bar and added little at the sill, and with it the shove edit scored below the variant without any compensation. In the sill edit, the ankle pose precedes the ankle swing, so the swing enlarges the shift to $-0.18$~rad while the inputs are corrected for $-0.12$~rad. Full compensation there means both terms as in the original edit, not an exact match.
+
+These edits were found with compensation in place, which favors it. When CMA-ES searched without it, the outcome was mixed. Compensation raised the mean pass rate by \nosign{\BarCMACompGain} points \BarCMACompGainCI{} at the bar, but there was no clear difference at the sill (\SillCMACompGain{} points \SillCMACompGainCI) or under the shove (\ShoveCMACompGain{} points \ShoveCMACompGainCI). Within this budget, search thus found other edits that work without compensation at the sill and under the shove, but rarely at the bar (mean \BarCMANoCompMean\%). The larger change of posture at the bar may be the reason; we did not test this.
+
+\subsection{Floor contact and changed physics}
+\label{sec:robust}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\textbf{Pass rates (\%) under changed physics,} on 300 unseen starts per cell. Feet only: nominal physics, with only the feet allowed to touch the floor. Median run: the run with the median unseen score among those of its method. The 95\% Wilson intervals extend at most 6 points to either side.}
+\label{tab:robust}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & & Feet & Sensor & \multicolumn{2}{c}{Trunk mass} & \multicolumn{2}{c}{Friction} & \multicolumn{2}{c}{Motor delay} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Situation & Policy & Nominal & only & noise & $-20\%$ & $+20\%$ & $\times0.5$ & $\times1.2$ & 15 ms & 45 ms \\
+\midrule
+\RowsRobust
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Floor contact.} The passes under the bar are not clean. Every pass by the LLM edits and by the fixed edit touched the floor with something other than the feet, so both score \BarEditsStrict\% in the feet-only reading. CMA-ES scores \BarCMAStrict\%. The edits lower the robot far enough to get under the bar, but they do not produce a crouched walk on the feet alone. At the sill and under the shove, the feet-only rates of the LLM edits are \SillEditsStrict{} and \ShoveEditsStrict\%, also below the main ones.
+
+\paragraph{Changed physics.} Slow motors do the most harm to the median LLM edit (\cref{tab:robust}). With a delay of 45~ms, its pass rate falls from \BarRobEditsNominal{} to \BarRobEditsSlow\% at the bar, from \SillRobEditsNominal{} to \SillRobEditsSlow\% at the sill, below the \SillRobCMASlow\% of the median CMA-ES run, and from \ShoveRobEditsNominal{} to \ShoveRobEditsSlow\% under the shove. Low friction lowers it to \BarRobEditsSlippery\% at the bar. Under the shove, low friction removes the need for an edit, since the unedited walk then passes \ShoveRobUneditedSlippery\%, compared with \ShoveRobUneditedNominal\% at nominal friction. Sensor noise, changes in trunk mass, higher friction and faster motors change the pass rate of the median LLM edit by less than 10 points in every situation.
+
+The fixed edits scored higher than the median session in all three situations (\BarRobPubNominal, \SillRobPubNominal{} and \ShoveRobPubNominal\% against \BarRobEditsNominal, \SillRobEditsNominal{} and \ShoveRobEditsNominal\%), and also with slow motors, most clearly at the bar (\BarRobPubSlow{} against \BarRobEditsSlow\%). The fixed bar and shove edits lie in the shared space, so better and more robust edits exist there than the median session returned. The sensitivity to delay at the bar is thus a property of the edits that were chosen and not of weight edits as such. No session was asked for robustness.
+
+\section{Discussion}
+
+Within a budget of 600 rollouts, an LLM chose better weight edits than two standard searches in the same space, and weight edits did better than commands at the bar and the sill but not under the shove.
+
+\paragraph{Commands first.} A command leaves the policy as it was trained and can be withdrawn at any time. Under the shove, commands were sufficient and even better by the fixed criterion. They failed at the bar, which requires a crouch of several centimeters that the command inputs do not offer, and passed fewer than half of the starts at the sill. We therefore suggest a simple order: search the commands first, and edit the weights when the commands cannot reach the movement. Under the shove, weight edits kept the direction of walking better, although a criterion that asks for this might also lead to better commands.
+
+\paragraph{What the LLM may contribute.} The LLM receives information that the searches do not, namely a description of the robot and of what each number does. Its early success is consistent with the use of this knowledge to choose the first tries, but we did not test this explanation, for example with a prompt that hides the names of the joints. A search that starts from a hand-written guess, or that uses the number of falls and touches, might close part of the gap.
+
+\paragraph{Why the task definition mattered.} The narrow obstacles rewarded a detour. The planned comparison, the intervals and the unseen starts gave no warning, because every policy was scored correctly under a criterion that did not capture the intended task. The fault came to light because the LLM sessions described in words how their solutions worked. Automatic searches exploited the same gap without a sign. We recommend looking at how policies pass, and not only at how often, before methods are compared. The two second readings served this purpose, and they also show limits of our own results, such as the floor contact under the bar.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Simulation only.} The policies were chosen and scored in one simulator, without heat, wear or soft floors. The results are not evidence about a physical robot, and the sensitivity to motor delay suggests that transfer would need care.
+\item \textbf{One robot, one base policy, one LLM.} Another walk, robot, model or prompt could change the results. The three situations can all be passed with affine edits. In earlier experiments a ramp of 12 degrees was not: none of \RampEdits{} edits passed a practice start.
+\item \textbf{Five sessions per LLM method.} The searches have 20 runs each. Bootstrap intervals over five sessions tend to be too narrow, which matters most for the intervals that only just exclude 0, those at the sill.
+\item \textbf{Unequal information.} We compare whole procedures and cannot say which part of the prompt or feedback accounts for a difference. Nor can we fully exclude that the coding assistant showed the sessions notes about the project (\cref{sec:fault}).
+\item \textbf{A space designed with solutions in mind.} The edit space was designed in the knowledge that it contains good edits. The results say little about spaces chosen without this knowledge, or about LLMs with access to all weights and trajectories, as in EDIT.
+\item \textbf{Command ranges.} Commands were limited to the ranges of the public training configuration. Larger values might reach further, outside the conditions for which the inputs were designed.
+\item \textbf{Repaired tasks.} The third plan was written after the results with the narrow obstacles and most shove scores were known, including those for statements 1 and 3, so the comparisons are not independent of earlier data.
+\item \textbf{Retention was not measured.} We did not test how well an edited policy walks in ordinary conditions. An edit replaces the walk and would have to be switched on for the situation.
+\end{itemize}
+
+\section{Conclusion}
+
+We compared weight edits with commands, and an LLM with search, for adapting the walking policy of a simulated biped to three situations. Edits set by 11 numbers and proposed by an LLM passed most unseen starts and exceeded random search and CMA-ES in the same space at the same limit on rollouts. They did better than the policy's commands at the bar, where commands never passed, and at the sill. Under the shove, commands scored as high or higher. Fixed edits depended on hiding each change of posture from the network. The passes under the bar touched the floor, and slow motors reduced the pass rates in all situations. Whether the findings hold for other robots, policies and LLMs, and on hardware, remains to be tested.
+
+\section*{Data and code}
+The code, the three analysis plans, the prompts, the logs of all LLM sessions and the results for every start are public at \url{https://github.com/Vivek0712/weight-edits-or-commands}. The earlier experiments, with their edits and tries, are public \citep{raja2026lab}. The weights of the base policy are not redistributed, because its page states no license; the scripts download it from there.
+
+\section*{Acknowledgments}
+This work builds on ideas, software and a robot that others created and chose to share. We thank Sungmin Cho, Jangwon Kim, Jongsoo Lee and Soohee Han for EDIT \citep{cho2026edit}, the work on which this study builds. We thank Pollen Robotics for MicroDuck \citep{microduck2026robot} and its public training configuration \citep{microduck2026rl}, and Cagatay Cali for the Quack simulation \citep{cali2026quack} and the walking policy that we edit \citep{cali2026walk}. We also thank the authors of the servo friction model \citep{duclusaud2025bam} and the developers of MuJoCo \citep{todorov2012mujoco}. None of them took part in this study or endorsed it.
+
+\paragraph{Use of generative AI.} Claude Opus 5.6 (Anthropic) proposed the edits and commands as the system under study. Under the author's direction, the same model also helped to design the experiments, including the edit space and the prompts, and to write the code, run the experiments, search the literature and draft the text. The author takes full responsibility for the content of this paper.
+
+{\raggedright
+\bibliography{refs}
+\par}
+
+\appendix
+\raggedbottom
+
+\section{Earlier experiments and results with narrow obstacles}
+\label{app:narrow}
+
+In all results of this appendix, the bar and the sill were 80~cm wide and could be walked around (\cref{sec:fault}). They are reported for completeness and should not be used to compare weight edits with commands.
+
+\paragraph{The fixed edits.} The three fixed edits of \cref{sec:comp,sec:robust} come from our first experiments \citep{raja2026lab}. There the same LLM proposed edits in one project, in up to \PubMostTries{} tries per situation, and not in the independent sessions used here. \Cref{tab:recipes} lists the edits, and \cref{tab:published} gives their scores on two sets of 100 unseen starts. An edit had to pass at least 80 starts. The first edit for the shove failed with \PubShoveFirstEdit{} and was redesigned before the second test. In the first test, we also screened \PublishedNames{} other published policies for this robot (\PublishedFiles{} distinct files). At the sill, the best of them passed \NarrowPubSillFirstOther{} starts and the edit \NarrowPubSillFirstEdit, which is no clear difference (exact McNemar test \citep{mcnemar1947note}, $p=\NarrowPubSillFirstP$).
+
+Three further edits served as checks of the operators. Two are exact inverses of known faults, an inverted knee motor and a hip sensor that is off by 0.5~rad, and the third makes the head nod. Before these experiments, a fixed script without an LLM had diagnosed and inverted faults on another walking policy. Over three faults (a joint reading off by 0.5~rad, an inverted motor, and an inverted motor and speed sensor), it recovered \PilotScript{} of \PilotOf{} trials, compared with \PilotNone{} without a repair. For a fourth fault, a motor at a quarter of its torque, it did not help (\PilotTorque{} of 50 against \PilotTorqueNone). We draw no conclusion about faults from either.
+
+\begin{table}[!htb]
+\centering\small
+\caption{\textbf{The fixed edits of the first experiments.} Pose and sense values in rad, swing centers in units of the action. \emph{Sense} changes how the network reads one input, and \emph{mix} adds one output to another. Leg values without a side are mirrored. Free: chosen numbers without the forward speed. Affine: entries in the equivalent wrapper that differ from the identity. Parameters: changed parameters of the network.}
+\label{tab:recipes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lLcccc@{}}
+\toprule
+Edit for & Operators, in order & Speed (m/s) & Free & Affine & Parameters \\
+\midrule
+\RowsRecipes
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{\textbf{Scores of the fixed edits in the first experiments,} as passes of 100 unseen starts with Wilson 95\% interval. The two tests use different starts. Unedited: best of four speeds. Other policy: the best other published policy, which was run in the second test only for the shove. The last columns give the starts passed only by the edit and only by the unedited walk, with the exact McNemar $p$. The edit for the shove was changed between the tests.}
+\label{tab:published}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Situation & Test & Edit & Unedited & Other policy & Only edit, only unedited & $p$ \\
+\midrule
+\RowsNarrowPublished
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The comparison of methods.} \Cref{tab:narrowsearch,tab:narrowcontrast} repeat the main comparison with the narrow obstacles. With commands, the LLM passed \NarrowBarLLMCmdsMean{} and \NarrowSillLLMCmdsMean\% at the bar and the sill, because the robot walked around them: \NarrowBarLLMCmdsAside{} and \NarrowSillLLMCmdsAside\% of these passes ended more than 30~cm to the side. The same holds for \NarrowBarCmdsAside{} and \NarrowSillCmdsAside\% of the passes of the command search, but only for \NarrowBarEditsAside{} and \NarrowSillEditsAside\% of those of the LLM edits. The advantage of the LLM over search in the edit space was similar to the one with repaired obstacles. In one session at the bar, the LLM sent \NarrowParallelExtra{} extra calls in parallel, so that \NarrowParallelShared{} of its \NarrowParallelOf{} tries shared a message with another try; without this session, the difference is \NarrowBarEditsMinusSearchFourSessions{} points \NarrowBarEditsMinusSearchFourSessionsCI.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{\textbf{Results of all methods with the narrow obstacles.} Columns as in \cref{tab:search}.}
+\label{tab:narrowsearch}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & & & Feet & On & Runs & Rollouts & \multicolumn{2}{c}{First 8 of 10} \\
+\cmidrule(l){9-10}
+Situation & Method & Runs & Pass rate & only & line & $\geq80\%$ & used & runs & rollouts \\
+\midrule
+\RowsNarrowSearch
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{\textbf{Differences between methods with the narrow obstacles,} in points with 95\% bootstrap intervals over runs. Comparisons are numbered as in \cref{tab:contrast}. The second readings are defined in \cref{sec:setup}; for column 1, they were not planned.}
+\label{tab:narrowcontrast}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & (1) LLM edits & (2) LLM edits & (3) LLM edits & (4) LLM commands \\
+Situation & Reading & minus search & minus LLM commands & minus command search & minus command search \\
+\midrule
+\RowsNarrowContrast
+\midrule
+\RowsNarrowSecondReadings
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Compensation and changed physics.} \Cref{tab:narrowcomp,tab:narrowrobust} give the ablation and the scores under changed physics. The ablation agrees with the one on the repaired obstacles.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{\textbf{Ablation of the compensation with the narrow obstacles.} Columns as in \cref{tab:comp}.}
+\label{tab:narrowcomp}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Situation & Compensation & Passed & Pass rate (\%) & Full minus variant & Only full, only variant \\
+\midrule
+\RowsNarrowCompensation
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{\textbf{Changed physics with the narrow obstacles.} Pass rates (\%) on 300 unseen starts per cell. Columns as in \cref{tab:robust}.}
+\label{tab:narrowrobust}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+ & & & Feet & Sensor & \multicolumn{2}{c}{Trunk mass} & \multicolumn{2}{c}{Friction} & \multicolumn{2}{c}{Motor delay} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Situation & Policy & Nominal & only & noise & $-20\%$ & $+20\%$ & $\times0.5$ & $\times1.2$ & 15 ms & 45 ms \\
+\midrule
+\RowsNarrowRobust
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Prompt and simulator settings}
+\label{app:impl}
+
+\paragraph{Prompt for weight edits.} The prompt states the goal, to pass the situation as often as possible, and says that everything happens in simulation. It then gives, in this order:
+\begin{itemize}
+\item the robot: height, mass, joints, and a trained network that moves the joints 50 times a second;
+\item the situation, for example ``A bar hangs across the way with 19 cm under it. A walking MicroDuck is 27 to 28 cm tall. It spans the whole width, so there is no way around it.'', with the pass criterion, the time limit and what varies between starts;
+\item the 11 numbers with their ranges and directions, for example ``\texttt{pose\_knee}: + folds the knees more, - opens them'', and the statement that the network does not notice a pose shift;
+\item the tool, which takes the 11 numbers and one line of reasoning and prints the feedback of \cref{sec:protocol}, the tries left and the best try so far;
+\item the rules: at most 60 tries, stopping early is allowed, how the best try is chosen, that it will be tested on 200 unseen starts, that ten starts can be luck, and to use nothing but the tool, one call at a time.
+\end{itemize}
+The prompt for commands is the same, except that it explains the 13 command inputs. Neither prompt mentions an earlier result or a known solution, or asks the robot to stay on the line. The sessions ran inside a coding assistant whose own system text is not in the logs (\cref{sec:fault}). The full prompts are in the repository.
+
+\paragraph{Commands.} The ranges are $\pm0.3$~m/s for sideways speed, $\pm1$~rad/s for turning, $\pm1.1$~rad for neck and head pitch, $\pm2.96$~rad for head yaw, $\pm0.31$~rad for head roll, $\pm5$~mm for the three trunk offsets and $\pm0.05$~rad for the three trunk angles. The commands apply during the walk and not while the robot stands before and after it.
+
+\paragraph{Swing centers.} The centers $c$ are \CenterHipRoll{} (hip roll), \CenterHipPitch{} (hip pitch), \CenterKnee{} (knee) and \CenterAnkle{} (ankle), in units of the action. They are means over 10 practice starts of the unedited walk at 0.2~m/s. A swing edit does not scale the hip-roll oscillation that the base policy adds after the network at low speed. This oscillation is on throughout at 0.1~m/s, the speed of the fixed shove edit and of the unedited walk in that situation.
+
+\paragraph{Simulator.} \Cref{tab:sim} lists the main settings. Sensors are read without noise in the nominal condition. In the noise condition, uniform noise is added with half-widths of 0.03~rad/s on angular rate, 0.01 on gravity direction, 0.001~rad on joint angles and 0.25~rad/s on joint speeds. No scored rollout became numerically unstable.
+
+\begin{table}[!htb]
+\centering\small
+\caption{\textbf{Simulator settings.}}
+\label{tab:sim}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}L@{}}
+\toprule
+Physics & MuJoCo 4.2.0, step of 5~ms, four steps per control step \\
+Action scale $s$ & 0.9 walking, 1.0 standing \\
+Target filter & weight of the new target 0.7 for the legs, 0.5 for neck and head \\
+Servos & position control at 7.4~V with back-EMF, a torque limit of 1.2~N\,m, and friction that depends on load and speed \\
+Motor delay & 15 to 30~ms, drawn again at each physics step \\
+Fall & trunk tilted by more than 60 degrees, or lower than 6~cm \\
+Obstacles & boxes 10~m wide (80~cm in the first version); the bar is 2~cm thick \\
+Software & ONNX Runtime 1.32.0, NumPy 2.5.5, pycma 4.6.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Computers.} The LLM sessions ran on a laptop. The searches and all scoring for the repaired obstacles ran on a rented Linux machine. For the shove and the narrow obstacles, scoring ran on the laptop, and the searches were split between the two machines with the same code, package versions and random seeds. LLM practice always ran on the laptop, so for the repaired bar and sill it ran on a different machine from the scoring. As a check, the \RepeatRuns{} searches finished on the laptop were repeated on the rented machine. Single rollouts can end differently on the two machines: only \RepeatSame{} of the \RepeatRuns{} runs had the same number of passes in every try, and the CMA-ES runs proposed different edits from the second generation on. The repeats were not used.
+
+\end{document}

@@ -1,10 +1,10 @@
 # Edit the weights or send a command?
 
-Code, analysis plans, LLM session logs and stored results for a study by Vivek Raja P S. Everything here is simulated.
+Code, analysis plans, LLM session logs, stored results and paper source for a study by Vivek Raja P S. Everything here is simulated.
 
 A small walking robot, MicroDuck, meets three situations its walking policy was not trained for: a bar at 19 cm, a sill of 20 mm and a sideways shove of 0.6 N s. We change the policy in two ways: by editing the weights of its first and last layers with 11 numbers, or by only setting the 13 commands it already accepts. A large language model (LLM) or an automatic search chooses the numbers. Every run may use at most 60 tries of 10 simulated starts.
 
-**Paper:** in preparation. **Earlier experiments:** [microduck-move-lab](https://github.com/Vivek0712/microduck-move-lab).
+**Paper:** [paper/main.pdf](paper/main.pdf). **Earlier experiments:** [microduck-move-lab](https://github.com/Vivek0712/microduck-move-lab).
 
 ## Main results
 
@@ -53,6 +53,7 @@ The first bar and sill were 80 cm wide, and a policy could pass by walking aroun
 | `experiments/` | edit space, tasks, searches, LLM tools and prompts, scoring, analysis |
 | `results/` | first and second plan: every try, every scored start, LLM session logs |
 | `results-spanning/` | third plan, the same; `decisions.json` holds the four statements |
+| `paper/` | LaTeX source, and the scripts that write every number and figure from the results |
 | `docs/reproduce.md` | versions, commands, and which commit is which |
 
 The plans are word for word and are not edited. They were not deposited in an external registry; the commit history is the only record of their order.
@@ -73,7 +74,8 @@ The plans are word for word and are not edited. They were not deposited in an ex
 
 ## Licenses
 
-- **Code, text and results of this repository:** [MIT](LICENSE), Copyright (c) 2026 Vivek Raja P S.
+- **Code, text and results of this repository:** [MIT](LICENSE), Copyright (c) 2026 Vivek Raja P S, unless stated otherwise below.
+- **Pictures that show the robot** (`paper/figures/fig_strip.pdf`, and that figure in `paper/main.pdf`): robot shapes by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), rendered in simulation. The pictures are under the same license.
 - **The walking policy** [microduck-walk](https://huggingface.co/cagataydev/microduck-walk) by Cagatay Cali is not copied here, because its page states no license. The scripts download it from there.
 
 ## Thanks

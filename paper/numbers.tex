@@ -1,0 +1,1128 @@
+% written by figures/numbers.py, do not edit
+\newcommand{\NarrowPubBarEdit}{100}
+\newcommand{\NarrowPubBarWalk}{0}
+\newcommand{\NarrowPubBarWalkSpeed}{0.1}
+\newcommand{\NarrowPubBarFirstEdit}{100}
+\newcommand{\NarrowPubBarFirstWalk}{0}
+\newcommand{\NarrowPubBarFirstOther}{8}
+\newcommand{\NarrowPubBarOnlyEdit}{100}
+\newcommand{\NarrowPubBarOnlyWalk}{0}
+\newcommand{\NarrowPubBarFirstOnlyEdit}{92}
+\newcommand{\NarrowPubBarFirstOnlyOther}{0}
+\newcommand{\NarrowPubBarFirstP}{$4\times10^{-28}$}
+\newcommand{\NarrowPubBarTries}{7}
+\newcommand{\NarrowPubBarRollouts}{70}
+\newcommand{\PubBarParameters}{520}
+\newcommand{\PubBarWrapper}{24}
+\newcommand{\NarrowPubSillEdit}{94}
+\newcommand{\NarrowPubSillWalk}{28}
+\newcommand{\NarrowPubSillWalkSpeed}{0.3}
+\newcommand{\NarrowPubSillFirstEdit}{92}
+\newcommand{\NarrowPubSillFirstWalk}{22}
+\newcommand{\NarrowPubSillFirstOther}{85}
+\newcommand{\NarrowPubSillOnlyEdit}{66}
+\newcommand{\NarrowPubSillOnlyWalk}{0}
+\newcommand{\NarrowPubSillFirstOnlyEdit}{12}
+\newcommand{\NarrowPubSillFirstOnlyOther}{5}
+\newcommand{\NarrowPubSillFirstP}{0.14}
+\newcommand{\NarrowPubSillTries}{25}
+\newcommand{\NarrowPubSillRollouts}{250}
+\newcommand{\PubSillParameters}{1{,}030}
+\newcommand{\PubSillWrapper}{18}
+\newcommand{\PubShoveEdit}{97}
+\newcommand{\PubShoveWalk}{48}
+\newcommand{\PubShoveWalkSpeed}{0.1}
+\newcommand{\PubShoveFirstEdit}{56}
+\newcommand{\PubShoveFirstWalk}{45}
+\newcommand{\PubShoveFirstOther}{33}
+\newcommand{\PubShoveOnlyEdit}{49}
+\newcommand{\PubShoveOnlyWalk}{0}
+\newcommand{\PubShoveFirstOnlyEdit}{36}
+\newcommand{\PubShoveFirstOnlyOther}{13}
+\newcommand{\PubShoveFirstP}{0.001}
+\newcommand{\PubShoveTries}{33}
+\newcommand{\PubShoveRollouts}{510}
+\newcommand{\PubShoveParameters}{514}
+\newcommand{\PubShoveWrapper}{6}
+\newcommand{\RowsNarrowPublished}{Bar, 19 cm & 1 & 100/100 (96 to 100) & 0/100 (0 to 4) & 8/100 (4 to 15) & 100, 0 & $2\times10^{-30}$ \\
+ & 2 & 100/100 (96 to 100) & 0/100 (0 to 4) & -- & 100, 0 & $2\times10^{-30}$ \\\addlinespace
+Sill, 20 mm & 1 & 92/100 (85 to 96) & 22/100 (15 to 31) & 85/100 (77 to 91) & 72, 2 & $3\times10^{-19}$ \\
+ & 2 & 94/100 (88 to 97) & 28/100 (20 to 37) & -- & 66, 0 & $3\times10^{-20}$ \\\addlinespace
+Shove, 0.6 N s & 1 & 56/100 (46 to 65) & 45/100 (36 to 55) & 33/100 (25 to 43) & 35, 24 & 0.19 \\
+ & 2 & 97/100 (92 to 99) & 48/100 (38 to 58) & 37/100 (28 to 47) & 49, 0 & $4\times10^{-15}$ \\}
+\newcommand{\NarrowPubEditLow}{94}
+\newcommand{\NarrowPubEditHigh}{100}
+\newcommand{\NarrowPubWalkLow}{0}
+\newcommand{\NarrowPubWalkHigh}{48}
+\newcommand{\PubShoveOther}{37}
+\newcommand{\RampEntries}{33}
+\newcommand{\RampEdits}{31}
+\newcommand{\RampUnedited}{two}
+\newcommand{\RampPassed}{zero}
+\newcommand{\PubMostTries}{33}
+\newcommand{\PubAllTries}{108}
+\newcommand{\PubAllEdits}{97}
+\newcommand{\PubAllRollouts}{1{,}260}
+\newcommand{\NarrowPubHeadStarts}{100}
+\newcommand{\NarrowPubHeadMean}{5.6}
+\newcommand{\NarrowPubHeadMost}{17.1}
+\newcommand{\FootLift}{13.1}
+\newcommand{\PublishedNames}{59}
+\newcommand{\PublishedFiles}{52}
+\newcommand{\WalkParameters}{199{,}951}
+\newcommand{\AllParameters}{999{,}755}
+\newcommand{\Mass}{0.82}
+\newcommand{\WrapperLow}{6}
+\newcommand{\WrapperHigh}{24}
+\newcommand{\NarrowPubBarPracticeEdits}{five}
+\newcommand{\NarrowPubBarPracticePerfect}{four}
+\newcommand{\PubShoveSlipEdit}{47}
+\newcommand{\PubShoveSlipWalk}{50}
+\newcommand{\NarrowPubBarSlip}{39}
+\newcommand{\HipNoFaultEdit}{7}
+\newcommand{\HipNoFaultWalk}{47}
+\newcommand{\RowsNarrowHard}{Bar, 19 cm & Half the grip & 39/50 (65 to 87) & 0/50 (0 to 7) \\
+Bar, 19 cm & Battery at 6.4 V & 49/50 (90 to 100) & 0/50 (0 to 7) \\
+Sill, 20 mm & Half the grip & 47/50 (84 to 98) & 13/50 (16 to 40) \\
+Sill, 20 mm & Battery at 6.4 V & 47/50 (84 to 98) & 6/50 (6 to 24) \\
+Shove, 0.6 N s & Half the grip & 47/50 (84 to 98) & 50/50 (93 to 100) \\
+Shove, 0.6 N s & Battery at 6.4 V & 43/50 (74 to 93) & 15/50 (19 to 44) \\}
+\newcommand{\RowsRecipes}{Bar & pose neck pitch $-$1.3; pose head pitch +1; pose hip pitch +0.45; pose knee +0.8; pose ankle +0.35 & 0.2 & 5 & 24 & 520 \\
+Sill & pose neck pitch $-$0.3; pose head pitch +0.3; pose ankle $-$0.12; swing knee $\times$ 1.6 around $-$0.3; swing ankle $\times$ 1.5 around $-$0.15 & 0.2 & 7 & 18 & 1{,}030 \\
+Shove & pose hip roll +0.25 & 0.1 & 1 & 6 & 514 \\
+Knee motor & swing left knee $\times$ $-$1; sense last of left knee $\times$ $-$1 & 0.2 & 2 & 2 & 1{,}153 \\
+Hip sensor & sense angle of left hip roll $-$0.5 & 0.2 & 1 & 1 & 512 \\
+Nod & mix head pitch plus 0.9 times left knee & 0.2 & 1 & 1 & 129 \\}
+\newcommand{\RowsTries}{Bar & 7 & 2 & 5 & 70 & 4 & 10/10 \\
+Sill & 25 & 2 & 23 & 250 & 1 & 10/10 \\
+Shove & 33 & 2 & 31 & 510 & 0 & 29/30 \\
+Ramp, 12 degrees & 33 & 2 & 31 & 330 & 0 & 0/10 \\
+Knee motor & 2 & 1 & 1 & 20 & 1 & 10/10 \\
+Hip sensor & 2 & 1 & 1 & 20 & 1 & 10/10 \\
+Nod & 6 & 1 & 5 & 60 & 4 & 10/10 \\}
+\newcommand{\RowsFaults}{Knee motor & 100/100 (96 to 100) & 0/100 (0 to 4) & any \\
+Hip sensor & 100/100 (96 to 100) & 33/100 (25 to 43) & 0.4 \\
+Nod & 100/100 (96 to 100) & 0/100 (0 to 4) & any \\}
+\newcommand{\PilotScript}{131}
+\newcommand{\PilotNone}{72}
+\newcommand{\PilotTold}{142}
+\newcommand{\PilotOf}{150}
+\newcommand{\PilotTorque}{44}
+\newcommand{\PilotTorqueNone}{46}
+\newcommand{\RowsPilot}{Joint reading off by 0.5 rad & 27/50 (40 to 67) & 41/50 (69 to 90) & 50/50 (93 to 100) \\
+Motor inverted & 25/50 (37 to 63) & 45/50 (79 to 96) & 46/50 (81 to 97) \\
+Motor and speed sensor inverted & 20/50 (28 to 54) & 45/50 (79 to 96) & 46/50 (81 to 97) \\
+Motor at 25\% torque & 46/50 (81 to 97) & 44/50 (76 to 94) & 44/50 (76 to 94) \\}
+\newcommand{\CenterHipRoll}{0.1317}
+\newcommand{\CenterHipPitch}{$-$0.1662}
+\newcommand{\CenterKnee}{$-$0.3442}
+\newcommand{\CenterAnkle}{$-$0.162}
+\newcommand{\CommitRule}{fb1ffd5}
+\newcommand{\CommitLab}{a020b58}
+\newcommand{\CommitFrozen}{602500f}
+\newcommand{\BarEditsMean}{89.8}
+\newcommand{\BarEditsCI}{[85.7, 93.2]}
+\newcommand{\BarEditsStrict}{0.0}
+\newcommand{\BarEditsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarEditsLine}{70.1}
+\newcommand{\BarEditsLineCI}{[62.4, 81.2]}
+\newcommand{\BarEditsLowest}{82.5}
+\newcommand{\BarEditsHighest}{95.5}
+\newcommand{\BarEditsEightyRuns}{5}
+\newcommand{\BarEditsPractice}{10.0}
+\newcommand{\BarEditsUsed}{350}
+\newcommand{\BarEditsFirstRuns}{5}
+\newcommand{\BarEditsFirst}{110}
+\newcommand{\BarEditsTries}{39, 24, 38, 25, 49}
+\newcommand{\BarRandomMean}{27.1}
+\newcommand{\BarRandomCI}{[15.2, 40.1]}
+\newcommand{\BarRandomStrict}{0.0}
+\newcommand{\BarRandomStrictCI}{[0.0, 0.0]}
+\newcommand{\BarRandomLine}{18.1}
+\newcommand{\BarRandomLineCI}{[9.3, 28.1]}
+\newcommand{\BarRandomLowest}{0.0}
+\newcommand{\BarRandomHighest}{85.5}
+\newcommand{\BarRandomEightyRuns}{1}
+\newcommand{\BarRandomPractice}{3.0}
+\newcommand{\BarRandomUsed}{600}
+\newcommand{\BarRandomFirstRuns}{2}
+\newcommand{\BarRandomFirst}{over 600}
+\newcommand{\BarCMAMean}{40.5}
+\newcommand{\BarCMACI}{[27.2, 54.4]}
+\newcommand{\BarCMAStrict}{0.1}
+\newcommand{\BarCMAStrictCI}{[0.0, 0.2]}
+\newcommand{\BarCMALine}{29.7}
+\newcommand{\BarCMALineCI}{[19.8, 40.2]}
+\newcommand{\BarCMALowest}{0.5}
+\newcommand{\BarCMAHighest}{96.5}
+\newcommand{\BarCMAEightyRuns}{3}
+\newcommand{\BarCMAPractice}{4.8}
+\newcommand{\BarCMAUsed}{600}
+\newcommand{\BarCMAFirstRuns}{4}
+\newcommand{\BarCMAFirst}{over 600}
+\newcommand{\BarCMANoCompMean}{10.5}
+\newcommand{\BarCMANoCompCI}{[5.3, 16.8]}
+\newcommand{\BarCMANoCompStrict}{0.0}
+\newcommand{\BarCMANoCompStrictCI}{[0.0, 0.0]}
+\newcommand{\BarCMANoCompLine}{7.7}
+\newcommand{\BarCMANoCompLineCI}{[4.3, 11.3]}
+\newcommand{\BarCMANoCompLowest}{0.0}
+\newcommand{\BarCMANoCompHighest}{55.0}
+\newcommand{\BarCMANoCompEightyRuns}{0}
+\newcommand{\BarCMANoCompPractice}{1.8}
+\newcommand{\BarCMANoCompUsed}{600}
+\newcommand{\BarCMANoCompFirstRuns}{0}
+\newcommand{\BarCMANoCompFirst}{over 600}
+\newcommand{\BarCmdsMean}{0.0}
+\newcommand{\BarCmdsCI}{[0.0, 0.0]}
+\newcommand{\BarCmdsStrict}{0.0}
+\newcommand{\BarCmdsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarCmdsLine}{0.0}
+\newcommand{\BarCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\BarCmdsLowest}{0.0}
+\newcommand{\BarCmdsHighest}{0.0}
+\newcommand{\BarCmdsEightyRuns}{0}
+\newcommand{\BarCmdsPractice}{0.0}
+\newcommand{\BarCmdsUsed}{600}
+\newcommand{\BarCmdsFirstRuns}{0}
+\newcommand{\BarCmdsFirst}{over 600}
+\newcommand{\BarLLMCmdsMean}{0.0}
+\newcommand{\BarLLMCmdsCI}{[0.0, 0.0]}
+\newcommand{\BarLLMCmdsStrict}{0.0}
+\newcommand{\BarLLMCmdsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarLLMCmdsLine}{0.0}
+\newcommand{\BarLLMCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\BarLLMCmdsLowest}{0.0}
+\newcommand{\BarLLMCmdsHighest}{0.0}
+\newcommand{\BarLLMCmdsEightyRuns}{0}
+\newcommand{\BarLLMCmdsPractice}{0.0}
+\newcommand{\BarLLMCmdsUsed}{178}
+\newcommand{\BarLLMCmdsFirstRuns}{0}
+\newcommand{\BarLLMCmdsFirst}{over 600}
+\newcommand{\BarLLMCmdsTries}{18, 14, 18, 18, 21}
+\newcommand{\BarEditsMinusSearch}{+49.3}
+\newcommand{\BarEditsMinusSearchCI}{[35.0, 61.9]}
+\newcommand{\BarCMACompGain}{+30.0}
+\newcommand{\BarCMACompGainCI}{[15.0, 44.9]}
+\newcommand{\BarEditsMinusLLMCmds}{+89.8}
+\newcommand{\BarEditsMinusLLMCmdsCI}{[85.6, 93.2]}
+\newcommand{\BarEditsMinusLLMCmdsStrict}{0.0}
+\newcommand{\BarEditsMinusLLMCmdsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarEditsMinusLLMCmdsLine}{+70.1}
+\newcommand{\BarEditsMinusLLMCmdsLineCI}{[62.4, 81.2]}
+\newcommand{\BarEditsMinusCmds}{+89.8}
+\newcommand{\BarEditsMinusCmdsCI}{[85.7, 93.2]}
+\newcommand{\BarEditsMinusCmdsStrict}{0.0}
+\newcommand{\BarEditsMinusCmdsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarEditsMinusCmdsLine}{+70.1}
+\newcommand{\BarEditsMinusCmdsLineCI}{[62.4, 81.2]}
+\newcommand{\BarLLMCmdsMinusCmds}{0.0}
+\newcommand{\BarLLMCmdsMinusCmdsCI}{[0.0, 0.0]}
+\newcommand{\BarLLMCmdsMinusCmdsStrict}{0.0}
+\newcommand{\BarLLMCmdsMinusCmdsStrictCI}{[0.0, 0.0]}
+\newcommand{\BarLLMCmdsMinusCmdsLine}{0.0}
+\newcommand{\BarLLMCmdsMinusCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\BarEditsMinusCMANoComp}{+79.3}
+\newcommand{\BarEditsMinusCMANoCompCI}{[71.8, 85.6]}
+\newcommand{\BarEditsMinusCMANoCompStrict}{0.0}
+\newcommand{\BarEditsMinusCMANoCompStrictCI}{[0.0, 0.0]}
+\newcommand{\BarEditsMinusCMANoCompLine}{+62.4}
+\newcommand{\BarEditsMinusCMANoCompLineCI}{[53.5, 73.3]}
+\newcommand{\BarEditsMinusSearchStrict}{$-$0.1}
+\newcommand{\BarEditsMinusSearchStrictCI}{[$-$0.2, 0.0]}
+\newcommand{\BarEditsMinusSearchLine}{+40.4}
+\newcommand{\BarEditsMinusSearchLineCI}{[26.8, 54.3]}
+\newcommand{\BarCompFull}{499/500}
+\newcommand{\BarCompFullPct}{99.8}
+\newcommand{\BarCompFullCI}{[98.9, 100.0]}
+\newcommand{\BarCompNone}{0/500}
+\newcommand{\BarCompNonePct}{0.0}
+\newcommand{\BarCompNoneCI}{[0.0, 0.8]}
+\newcommand{\BarCompNoneCost}{+99.8}
+\newcommand{\BarCompNoneCostCI}{[99.4, 100.0]}
+\newcommand{\BarCompAngle}{367/500}
+\newcommand{\BarCompAnglePct}{73.4}
+\newcommand{\BarCompAngleCI}{[69.4, 77.1]}
+\newcommand{\BarCompAngleCost}{+26.4}
+\newcommand{\BarCompAngleCostCI}{[22.6, 30.4]}
+\newcommand{\BarCompLast}{0/500}
+\newcommand{\BarCompLastPct}{0.0}
+\newcommand{\BarCompLastCI}{[0.0, 0.8]}
+\newcommand{\BarCompLastCost}{+99.8}
+\newcommand{\BarCompLastCostCI}{[99.4, 100.0]}
+\newcommand{\BarCompMatters}{shown}
+\newcommand{\BarRobPubNominal}{99.3}
+\newcommand{\BarRobPubStrict}{0.0}
+\newcommand{\BarRobPubNoise}{100.0}
+\newcommand{\BarRobPubLight}{98.3}
+\newcommand{\BarRobPubHeavy}{99.7}
+\newcommand{\BarRobPubSlippery}{78.3}
+\newcommand{\BarRobPubGrippy}{99.0}
+\newcommand{\BarRobPubQuick}{100.0}
+\newcommand{\BarRobPubSlow}{92.3}
+\newcommand{\BarRobEditsNominal}{92.7}
+\newcommand{\BarRobEditsStrict}{0.0}
+\newcommand{\BarRobEditsNoise}{89.3}
+\newcommand{\BarRobEditsLight}{87.0}
+\newcommand{\BarRobEditsHeavy}{89.7}
+\newcommand{\BarRobEditsSlippery}{59.7}
+\newcommand{\BarRobEditsGrippy}{91.0}
+\newcommand{\BarRobEditsQuick}{94.7}
+\newcommand{\BarRobEditsSlow}{54.7}
+\newcommand{\BarRobCMANominal}{32.3}
+\newcommand{\BarRobCMAStrict}{0.0}
+\newcommand{\BarRobCMANoise}{31.7}
+\newcommand{\BarRobCMALight}{37.7}
+\newcommand{\BarRobCMAHeavy}{27.3}
+\newcommand{\BarRobCMASlippery}{0.0}
+\newcommand{\BarRobCMAGrippy}{14.0}
+\newcommand{\BarRobCMAQuick}{46.7}
+\newcommand{\BarRobCMASlow}{4.0}
+\newcommand{\BarRobUneditedNominal}{0.0}
+\newcommand{\BarRobUneditedStrict}{0.0}
+\newcommand{\BarRobUneditedNoise}{0.0}
+\newcommand{\BarRobUneditedLight}{0.0}
+\newcommand{\BarRobUneditedHeavy}{0.0}
+\newcommand{\BarRobUneditedSlippery}{0.0}
+\newcommand{\BarRobUneditedGrippy}{0.0}
+\newcommand{\BarRobUneditedQuick}{0.0}
+\newcommand{\BarRobUneditedSlow}{0.0}
+\newcommand{\SillEditsMean}{78.7}
+\newcommand{\SillEditsCI}{[74.1, 82.8]}
+\newcommand{\SillEditsStrict}{60.6}
+\newcommand{\SillEditsStrictCI}{[52.3, 67.4]}
+\newcommand{\SillEditsLine}{69.4}
+\newcommand{\SillEditsLineCI}{[60.6, 77.1]}
+\newcommand{\SillEditsLowest}{70.0}
+\newcommand{\SillEditsHighest}{84.5}
+\newcommand{\SillEditsEightyRuns}{2}
+\newcommand{\SillEditsPractice}{9.8}
+\newcommand{\SillEditsUsed}{452}
+\newcommand{\SillEditsFirstRuns}{5}
+\newcommand{\SillEditsFirst}{50}
+\newcommand{\SillEditsTries}{40, 48, 33, 45, 60}
+\newcommand{\SillRandomMean}{22.4}
+\newcommand{\SillRandomCI}{[13.8, 31.7]}
+\newcommand{\SillRandomStrict}{3.6}
+\newcommand{\SillRandomStrictCI}{[0.7, 7.2]}
+\newcommand{\SillRandomLine}{16.1}
+\newcommand{\SillRandomLineCI}{[9.4, 23.7]}
+\newcommand{\SillRandomLowest}{0.0}
+\newcommand{\SillRandomHighest}{63.0}
+\newcommand{\SillRandomEightyRuns}{0}
+\newcommand{\SillRandomPractice}{2.2}
+\newcommand{\SillRandomUsed}{600}
+\newcommand{\SillRandomFirstRuns}{0}
+\newcommand{\SillRandomFirst}{over 600}
+\newcommand{\SillCMAMean}{67.0}
+\newcommand{\SillCMACI}{[57.5, 75.9]}
+\newcommand{\SillCMAStrict}{27.1}
+\newcommand{\SillCMAStrictCI}{[17.1, 37.5]}
+\newcommand{\SillCMALine}{57.2}
+\newcommand{\SillCMALineCI}{[48.5, 65.3]}
+\newcommand{\SillCMALowest}{22.0}
+\newcommand{\SillCMAHighest}{93.5}
+\newcommand{\SillCMAEightyRuns}{7}
+\newcommand{\SillCMAPractice}{8.3}
+\newcommand{\SillCMAUsed}{600}
+\newcommand{\SillCMAFirstRuns}{16}
+\newcommand{\SillCMAFirst}{335}
+\newcommand{\SillCMANoCompMean}{72.6}
+\newcommand{\SillCMANoCompCI}{[67.5, 77.5]}
+\newcommand{\SillCMANoCompStrict}{41.1}
+\newcommand{\SillCMANoCompStrictCI}{[31.6, 50.2]}
+\newcommand{\SillCMANoCompLine}{54.9}
+\newcommand{\SillCMANoCompLineCI}{[47.0, 62.3]}
+\newcommand{\SillCMANoCompLowest}{46.5}
+\newcommand{\SillCMANoCompHighest}{90.5}
+\newcommand{\SillCMANoCompEightyRuns}{5}
+\newcommand{\SillCMANoCompPractice}{8.6}
+\newcommand{\SillCMANoCompUsed}{600}
+\newcommand{\SillCMANoCompFirstRuns}{17}
+\newcommand{\SillCMANoCompFirst}{445}
+\newcommand{\SillCmdsMean}{28.6}
+\newcommand{\SillCmdsCI}{[23.5, 33.9]}
+\newcommand{\SillCmdsStrict}{15.2}
+\newcommand{\SillCmdsStrictCI}{[10.4, 20.4]}
+\newcommand{\SillCmdsLine}{21.4}
+\newcommand{\SillCmdsLineCI}{[16.3, 26.9]}
+\newcommand{\SillCmdsLowest}{8.0}
+\newcommand{\SillCmdsHighest}{52.0}
+\newcommand{\SillCmdsEightyRuns}{0}
+\newcommand{\SillCmdsPractice}{5.0}
+\newcommand{\SillCmdsUsed}{600}
+\newcommand{\SillCmdsFirstRuns}{1}
+\newcommand{\SillCmdsFirst}{over 600}
+\newcommand{\SillLLMCmdsMean}{40.4}
+\newcommand{\SillLLMCmdsCI}{[29.8, 51.0]}
+\newcommand{\SillLLMCmdsStrict}{11.9}
+\newcommand{\SillLLMCmdsStrictCI}{[5.9, 18.3]}
+\newcommand{\SillLLMCmdsLine}{31.3}
+\newcommand{\SillLLMCmdsLineCI}{[21.8, 40.8]}
+\newcommand{\SillLLMCmdsLowest}{27.0}
+\newcommand{\SillLLMCmdsHighest}{57.0}
+\newcommand{\SillLLMCmdsEightyRuns}{0}
+\newcommand{\SillLLMCmdsPractice}{7.2}
+\newcommand{\SillLLMCmdsUsed}{548}
+\newcommand{\SillLLMCmdsFirstRuns}{3}
+\newcommand{\SillLLMCmdsFirst}{380}
+\newcommand{\SillLLMCmdsTries}{50, 55, 60, 52, 57}
+\newcommand{\SillEditsMinusSearch}{+11.7}
+\newcommand{\SillEditsMinusSearchCI}{[1.9, 22.0]}
+\newcommand{\SillCMACompGain}{$-$5.6}
+\newcommand{\SillCMACompGainCI}{[$-$16.2, 4.5]}
+\newcommand{\SillEditsMinusLLMCmds}{+38.3}
+\newcommand{\SillEditsMinusLLMCmdsCI}{[26.9, 49.1]}
+\newcommand{\SillEditsMinusLLMCmdsStrict}{+48.7}
+\newcommand{\SillEditsMinusLLMCmdsStrictCI}{[38.4, 57.7]}
+\newcommand{\SillEditsMinusLLMCmdsLine}{+38.1}
+\newcommand{\SillEditsMinusLLMCmdsLineCI}{[25.2, 50.1]}
+\newcommand{\SillEditsMinusCmds}{+50.1}
+\newcommand{\SillEditsMinusCmdsCI}{[43.0, 56.8]}
+\newcommand{\SillEditsMinusCmdsStrict}{+45.4}
+\newcommand{\SillEditsMinusCmdsStrictCI}{[35.8, 54.0]}
+\newcommand{\SillEditsMinusCmdsLine}{+48.0}
+\newcommand{\SillEditsMinusCmdsLineCI}{[37.6, 57.4]}
+\newcommand{\SillLLMCmdsMinusCmds}{+11.8}
+\newcommand{\SillLLMCmdsMinusCmdsCI}{[0.2, 23.7]}
+\newcommand{\SillLLMCmdsMinusCmdsStrict}{$-$3.3}
+\newcommand{\SillLLMCmdsMinusCmdsStrictCI}{[$-$11.1, 4.8]}
+\newcommand{\SillLLMCmdsMinusCmdsLine}{+9.9}
+\newcommand{\SillLLMCmdsMinusCmdsLineCI}{[$-$1.0, 20.7]}
+\newcommand{\SillEditsMinusCMANoComp}{+6.1}
+\newcommand{\SillEditsMinusCMANoCompCI}{[$-$0.5, 12.5]}
+\newcommand{\SillEditsMinusCMANoCompStrict}{+19.5}
+\newcommand{\SillEditsMinusCMANoCompStrictCI}{[7.4, 31.3]}
+\newcommand{\SillEditsMinusCMANoCompLine}{+14.5}
+\newcommand{\SillEditsMinusCMANoCompLineCI}{[3.0, 25.6]}
+\newcommand{\SillEditsMinusSearchStrict}{+33.5}
+\newcommand{\SillEditsMinusSearchStrictCI}{[20.6, 45.9]}
+\newcommand{\SillEditsMinusSearchLine}{+12.2}
+\newcommand{\SillEditsMinusSearchLineCI}{[0.2, 23.9]}
+\newcommand{\SillCompFull}{468/500}
+\newcommand{\SillCompFullPct}{93.6}
+\newcommand{\SillCompFullCI}{[91.1, 95.4]}
+\newcommand{\SillCompNone}{328/500}
+\newcommand{\SillCompNonePct}{65.6}
+\newcommand{\SillCompNoneCI}{[61.3, 69.6]}
+\newcommand{\SillCompNoneCost}{+28.0}
+\newcommand{\SillCompNoneCostCI}{[23.4, 32.6]}
+\newcommand{\SillCompAngle}{442/500}
+\newcommand{\SillCompAnglePct}{88.4}
+\newcommand{\SillCompAngleCI}{[85.3, 90.9]}
+\newcommand{\SillCompAngleCost}{+5.2}
+\newcommand{\SillCompAngleCostCI}{[1.6, 8.8]}
+\newcommand{\SillCompLast}{353/500}
+\newcommand{\SillCompLastPct}{70.6}
+\newcommand{\SillCompLastCI}{[66.5, 74.4]}
+\newcommand{\SillCompLastCost}{+23.0}
+\newcommand{\SillCompLastCostCI}{[18.6, 27.4]}
+\newcommand{\SillCompMatters}{shown}
+\newcommand{\SillRobPubNominal}{92.0}
+\newcommand{\SillRobPubStrict}{81.0}
+\newcommand{\SillRobPubNoise}{94.3}
+\newcommand{\SillRobPubLight}{94.0}
+\newcommand{\SillRobPubHeavy}{85.3}
+\newcommand{\SillRobPubSlippery}{92.0}
+\newcommand{\SillRobPubGrippy}{89.3}
+\newcommand{\SillRobPubQuick}{87.7}
+\newcommand{\SillRobPubSlow}{69.7}
+\newcommand{\SillRobEditsNominal}{77.7}
+\newcommand{\SillRobEditsStrict}{62.7}
+\newcommand{\SillRobEditsNoise}{80.7}
+\newcommand{\SillRobEditsLight}{69.3}
+\newcommand{\SillRobEditsHeavy}{79.7}
+\newcommand{\SillRobEditsSlippery}{69.7}
+\newcommand{\SillRobEditsGrippy}{80.3}
+\newcommand{\SillRobEditsQuick}{87.3}
+\newcommand{\SillRobEditsSlow}{32.7}
+\newcommand{\SillRobCMANominal}{72.3}
+\newcommand{\SillRobCMAStrict}{38.3}
+\newcommand{\SillRobCMANoise}{73.3}
+\newcommand{\SillRobCMALight}{70.7}
+\newcommand{\SillRobCMAHeavy}{66.3}
+\newcommand{\SillRobCMASlippery}{40.3}
+\newcommand{\SillRobCMAGrippy}{74.3}
+\newcommand{\SillRobCMAQuick}{69.3}
+\newcommand{\SillRobCMASlow}{45.0}
+\newcommand{\SillRobUneditedNominal}{20.7}
+\newcommand{\SillRobUneditedStrict}{7.3}
+\newcommand{\SillRobUneditedNoise}{26.3}
+\newcommand{\SillRobUneditedLight}{26.3}
+\newcommand{\SillRobUneditedHeavy}{21.0}
+\newcommand{\SillRobUneditedSlippery}{32.3}
+\newcommand{\SillRobUneditedGrippy}{26.0}
+\newcommand{\SillRobUneditedQuick}{17.3}
+\newcommand{\SillRobUneditedSlow}{22.3}
+\newcommand{\ShoveEditsMean}{86.6}
+\newcommand{\ShoveEditsCI}{[81.5, 91.0]}
+\newcommand{\ShoveEditsStrict}{58.6}
+\newcommand{\ShoveEditsStrictCI}{[49.4, 66.6]}
+\newcommand{\ShoveEditsLine}{82.5}
+\newcommand{\ShoveEditsLineCI}{[77.9, 87.2]}
+\newcommand{\ShoveEditsLowest}{78.5}
+\newcommand{\ShoveEditsHighest}{92.5}
+\newcommand{\ShoveEditsEightyRuns}{4}
+\newcommand{\ShoveEditsPractice}{10.0}
+\newcommand{\ShoveEditsUsed}{346}
+\newcommand{\ShoveEditsFirstRuns}{5}
+\newcommand{\ShoveEditsFirst}{30}
+\newcommand{\ShoveEditsTries}{40, 44, 53, 28, 8}
+\newcommand{\ShoveRandomMean}{18.5}
+\newcommand{\ShoveRandomCI}{[10.4, 28.0]}
+\newcommand{\ShoveRandomStrict}{0.0}
+\newcommand{\ShoveRandomStrictCI}{[0.0, 0.0]}
+\newcommand{\ShoveRandomLine}{10.8}
+\newcommand{\ShoveRandomLineCI}{[4.5, 19.5]}
+\newcommand{\ShoveRandomLowest}{0.0}
+\newcommand{\ShoveRandomHighest}{79.0}
+\newcommand{\ShoveRandomEightyRuns}{0}
+\newcommand{\ShoveRandomPractice}{2.2}
+\newcommand{\ShoveRandomUsed}{600}
+\newcommand{\ShoveRandomFirstRuns}{0}
+\newcommand{\ShoveRandomFirst}{over 600}
+\newcommand{\ShoveCMAMean}{55.9}
+\newcommand{\ShoveCMACI}{[46.2, 65.0]}
+\newcommand{\ShoveCMAStrict}{39.5}
+\newcommand{\ShoveCMAStrictCI}{[29.5, 48.9]}
+\newcommand{\ShoveCMALine}{43.0}
+\newcommand{\ShoveCMALineCI}{[32.0, 53.9]}
+\newcommand{\ShoveCMALowest}{14.0}
+\newcommand{\ShoveCMAHighest}{89.5}
+\newcommand{\ShoveCMAEightyRuns}{3}
+\newcommand{\ShoveCMAPractice}{7.0}
+\newcommand{\ShoveCMAUsed}{600}
+\newcommand{\ShoveCMAFirstRuns}{8}
+\newcommand{\ShoveCMAFirst}{over 600}
+\newcommand{\ShoveCMANoCompMean}{63.5}
+\newcommand{\ShoveCMANoCompCI}{[56.5, 70.6]}
+\newcommand{\ShoveCMANoCompStrict}{53.4}
+\newcommand{\ShoveCMANoCompStrictCI}{[45.2, 61.7]}
+\newcommand{\ShoveCMANoCompLine}{52.1}
+\newcommand{\ShoveCMANoCompLineCI}{[44.9, 59.5]}
+\newcommand{\ShoveCMANoCompLowest}{35.0}
+\newcommand{\ShoveCMANoCompHighest}{92.0}
+\newcommand{\ShoveCMANoCompEightyRuns}{3}
+\newcommand{\ShoveCMANoCompPractice}{8.6}
+\newcommand{\ShoveCMANoCompUsed}{600}
+\newcommand{\ShoveCMANoCompFirstRuns}{17}
+\newcommand{\ShoveCMANoCompFirst}{290}
+\newcommand{\ShoveCmdsMean}{87.0}
+\newcommand{\ShoveCmdsCI}{[80.4, 92.4]}
+\newcommand{\ShoveCmdsStrict}{76.3}
+\newcommand{\ShoveCmdsStrictCI}{[68.4, 83.6]}
+\newcommand{\ShoveCmdsLine}{15.6}
+\newcommand{\ShoveCmdsLineCI}{[7.8, 23.9]}
+\newcommand{\ShoveCmdsLowest}{46.0}
+\newcommand{\ShoveCmdsHighest}{99.5}
+\newcommand{\ShoveCmdsEightyRuns}{14}
+\newcommand{\ShoveCmdsPractice}{9.7}
+\newcommand{\ShoveCmdsUsed}{600}
+\newcommand{\ShoveCmdsFirstRuns}{19}
+\newcommand{\ShoveCmdsFirst}{100}
+\newcommand{\ShoveLLMCmdsMean}{97.8}
+\newcommand{\ShoveLLMCmdsCI}{[96.5, 99.1]}
+\newcommand{\ShoveLLMCmdsStrict}{92.5}
+\newcommand{\ShoveLLMCmdsStrictCI}{[85.2, 97.7]}
+\newcommand{\ShoveLLMCmdsLine}{1.8}
+\newcommand{\ShoveLLMCmdsLineCI}{[0.0, 5.4]}
+\newcommand{\ShoveLLMCmdsLowest}{95.5}
+\newcommand{\ShoveLLMCmdsHighest}{100.0}
+\newcommand{\ShoveLLMCmdsEightyRuns}{5}
+\newcommand{\ShoveLLMCmdsPractice}{10.0}
+\newcommand{\ShoveLLMCmdsUsed}{182}
+\newcommand{\ShoveLLMCmdsFirstRuns}{5}
+\newcommand{\ShoveLLMCmdsFirst}{70}
+\newcommand{\ShoveLLMCmdsTries}{11, 20, 14, 15, 31}
+\newcommand{\ShoveEditsMinusSearch}{+30.7}
+\newcommand{\ShoveEditsMinusSearchCI}{[20.4, 41.4]}
+\newcommand{\ShoveCMACompGain}{$-$7.6}
+\newcommand{\ShoveCMACompGainCI}{[$-$19.4, 3.9]}
+\newcommand{\ShoveEditsMinusLLMCmds}{$-$11.2}
+\newcommand{\ShoveEditsMinusLLMCmdsCI}{[$-$16.3, $-$6.5]}
+\newcommand{\ShoveEditsMinusLLMCmdsStrict}{$-$33.9}
+\newcommand{\ShoveEditsMinusLLMCmdsStrictCI}{[$-$44.7, $-$23.0]}
+\newcommand{\ShoveEditsMinusLLMCmdsLine}{+80.7}
+\newcommand{\ShoveEditsMinusLLMCmdsLineCI}{[75.1, 86.3]}
+\newcommand{\ShoveEditsMinusCmds}{$-$0.4}
+\newcommand{\ShoveEditsMinusCmdsCI}{[$-$7.6, 7.2]}
+\newcommand{\ShoveEditsMinusCmdsStrict}{$-$17.7}
+\newcommand{\ShoveEditsMinusCmdsStrictCI}{[$-$29.1, $-$6.7]}
+\newcommand{\ShoveEditsMinusCmdsLine}{+66.9}
+\newcommand{\ShoveEditsMinusCmdsLineCI}{[57.3, 76.1]}
+\newcommand{\ShoveLLMCmdsMinusCmds}{+10.8}
+\newcommand{\ShoveLLMCmdsMinusCmdsCI}{[5.2, 17.3]}
+\newcommand{\ShoveLLMCmdsMinusCmdsStrict}{+16.2}
+\newcommand{\ShoveLLMCmdsMinusCmdsStrictCI}{[5.7, 26.0]}
+\newcommand{\ShoveLLMCmdsMinusCmdsLine}{$-$13.8}
+\newcommand{\ShoveLLMCmdsMinusCmdsLineCI}{[$-$22.8, $-$5.2]}
+\newcommand{\ShoveEditsMinusCMANoComp}{+23.1}
+\newcommand{\ShoveEditsMinusCMANoCompCI}{[14.8, 31.4]}
+\newcommand{\ShoveEditsMinusCMANoCompStrict}{+5.2}
+\newcommand{\ShoveEditsMinusCMANoCompStrictCI}{[$-$6.4, 16.9]}
+\newcommand{\ShoveEditsMinusCMANoCompLine}{+30.4}
+\newcommand{\ShoveEditsMinusCMANoCompLineCI}{[21.9, 38.7]}
+\newcommand{\ShoveEditsMinusSearchStrict}{+19.1}
+\newcommand{\ShoveEditsMinusSearchStrictCI}{[6.2, 32.1]}
+\newcommand{\ShoveEditsMinusSearchLine}{+39.5}
+\newcommand{\ShoveEditsMinusSearchLineCI}{[27.7, 51.4]}
+\newcommand{\ShoveCompFull}{470/500}
+\newcommand{\ShoveCompFullPct}{94.0}
+\newcommand{\ShoveCompFullCI}{[91.6, 95.8]}
+\newcommand{\ShoveCompNone}{300/500}
+\newcommand{\ShoveCompNonePct}{60.0}
+\newcommand{\ShoveCompNoneCI}{[55.6, 64.2]}
+\newcommand{\ShoveCompNoneCost}{+34.0}
+\newcommand{\ShoveCompNoneCostCI}{[29.4, 38.8]}
+\newcommand{\ShoveCompAngle}{485/500}
+\newcommand{\ShoveCompAnglePct}{97.0}
+\newcommand{\ShoveCompAngleCI}{[95.1, 98.2]}
+\newcommand{\ShoveCompAngleCost}{$-$3.0}
+\newcommand{\ShoveCompAngleCostCI}{[$-$5.4, $-$0.6]}
+\newcommand{\ShoveCompLast}{272/500}
+\newcommand{\ShoveCompLastPct}{54.4}
+\newcommand{\ShoveCompLastCI}{[50.0, 58.7]}
+\newcommand{\ShoveCompLastCost}{+39.6}
+\newcommand{\ShoveCompLastCostCI}{[34.6, 44.6]}
+\newcommand{\ShoveCompMatters}{shown}
+\newcommand{\ShoveRobPubNominal}{97.3}
+\newcommand{\ShoveRobPubStrict}{89.7}
+\newcommand{\ShoveRobPubNoise}{94.7}
+\newcommand{\ShoveRobPubLight}{92.0}
+\newcommand{\ShoveRobPubHeavy}{97.7}
+\newcommand{\ShoveRobPubSlippery}{95.7}
+\newcommand{\ShoveRobPubGrippy}{93.3}
+\newcommand{\ShoveRobPubQuick}{97.3}
+\newcommand{\ShoveRobPubSlow}{65.0}
+\newcommand{\ShoveRobEditsNominal}{87.3}
+\newcommand{\ShoveRobEditsStrict}{61.0}
+\newcommand{\ShoveRobEditsNoise}{87.0}
+\newcommand{\ShoveRobEditsLight}{82.7}
+\newcommand{\ShoveRobEditsHeavy}{93.7}
+\newcommand{\ShoveRobEditsSlippery}{92.3}
+\newcommand{\ShoveRobEditsGrippy}{89.7}
+\newcommand{\ShoveRobEditsQuick}{94.7}
+\newcommand{\ShoveRobEditsSlow}{60.7}
+\newcommand{\ShoveRobCMANominal}{59.0}
+\newcommand{\ShoveRobCMAStrict}{52.7}
+\newcommand{\ShoveRobCMANoise}{63.7}
+\newcommand{\ShoveRobCMALight}{55.3}
+\newcommand{\ShoveRobCMAHeavy}{66.3}
+\newcommand{\ShoveRobCMASlippery}{67.3}
+\newcommand{\ShoveRobCMAGrippy}{50.0}
+\newcommand{\ShoveRobCMAQuick}{68.0}
+\newcommand{\ShoveRobCMASlow}{27.7}
+\newcommand{\ShoveRobUneditedNominal}{49.0}
+\newcommand{\ShoveRobUneditedStrict}{47.0}
+\newcommand{\ShoveRobUneditedNoise}{50.7}
+\newcommand{\ShoveRobUneditedLight}{48.7}
+\newcommand{\ShoveRobUneditedHeavy}{50.3}
+\newcommand{\ShoveRobUneditedSlippery}{98.3}
+\newcommand{\ShoveRobUneditedGrippy}{39.0}
+\newcommand{\ShoveRobUneditedQuick}{53.3}
+\newcommand{\ShoveRobUneditedSlow}{38.7}
+\newcommand{\RowsSearch}{\multirow{6}{*}{Bar, 19 cm} & LLM, weight edits & 5 & 89.8 [85.7, 93.2] & 0.0 & 70.1 & 5 & 350 & 5 & 110 \\
+ & Random search, weight edits & 20 & 27.1 [15.2, 40.1] & 0.0 & 18.1 & 1 & 600 & 2 & over 600 \\
+ & CMA-ES, weight edits & 20 & 40.5 [27.2, 54.4] & 0.1 & 29.7 & 3 & 600 & 4 & over 600 \\
+ & CMA-ES, no compensation & 20 & 10.5 [5.3, 16.8] & 0.0 & 7.7 & 0 & 600 & 0 & over 600 \\
+ & Random search, commands & 20 & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0 & 600 & 0 & over 600 \\
+ & LLM, commands & 5 & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0 & 178 & 0 & over 600 \\
+\addlinespace
+\multirow{6}{*}{Sill, 20 mm} & LLM, weight edits & 5 & 78.7 [74.1, 82.8] & 60.6 & 69.4 & 2 & 452 & 5 & 50 \\
+ & Random search, weight edits & 20 & 22.4 [13.8, 31.7] & 3.6 & 16.1 & 0 & 600 & 0 & over 600 \\
+ & CMA-ES, weight edits & 20 & 67.0 [57.5, 75.9] & 27.1 & 57.2 & 7 & 600 & 16 & 335 \\
+ & CMA-ES, no compensation & 20 & 72.6 [67.5, 77.5] & 41.1 & 54.9 & 5 & 600 & 17 & 445 \\
+ & Random search, commands & 20 & 28.6 [23.5, 33.9] & 15.2 & 21.4 & 0 & 600 & 1 & over 600 \\
+ & LLM, commands & 5 & 40.4 [29.8, 51.0] & 11.9 & 31.3 & 0 & 548 & 3 & 380 \\
+\addlinespace
+\multirow{6}{*}{Shove, 0.6 N s} & LLM, weight edits & 5 & 86.6 [81.5, 91.0] & 58.6 & 82.5 & 4 & 346 & 5 & 30 \\
+ & Random search, weight edits & 20 & 18.5 [10.4, 28.0] & 0.0 & 10.8 & 0 & 600 & 0 & over 600 \\
+ & CMA-ES, weight edits & 20 & 55.9 [46.2, 65.0] & 39.5 & 43.0 & 3 & 600 & 8 & over 600 \\
+ & CMA-ES, no compensation & 20 & 63.5 [56.5, 70.6] & 53.4 & 52.1 & 3 & 600 & 17 & 290 \\
+ & Random search, commands & 20 & 87.0 [80.4, 92.4] & 76.3 & 15.6 & 14 & 600 & 19 & 100 \\
+ & LLM, commands & 5 & 97.8 [96.5, 99.1] & 92.5 & 1.8 & 5 & 182 & 5 & 70 \\}
+\newcommand{\RowsContrast}{Bar, 19 cm & +49.3 [35.0, 61.9] & +89.8 [85.6, 93.2] & +89.8 [85.7, 93.2] & 0.0 [0.0, 0.0] \\
+Sill, 20 mm & +11.7 [1.9, 22.0] & +38.3 [26.9, 49.1] & +50.1 [43.0, 56.8] & +11.8 [0.2, 23.7] \\
+Shove, 0.6 N s & +30.7 [20.4, 41.4] & $-$11.2 [$-$16.3, $-$6.5] & $-$0.4 [$-$7.6, 7.2] & +10.8 [5.2, 17.3] \\}
+\newcommand{\RowsSecondReadings}{Bar, 19 cm & feet only & $-$0.1 [$-$0.2, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+Bar, 19 cm & on line & +40.4 [26.8, 54.3] & +70.1 [62.4, 81.2] & +70.1 [62.4, 81.2] & 0.0 [0.0, 0.0] \\
+\addlinespace
+Sill, 20 mm & feet only & +33.5 [20.6, 45.9] & +48.7 [38.4, 57.7] & +45.4 [35.8, 54.0] & $-$3.3 [$-$11.1, 4.8] \\
+Sill, 20 mm & on line & +12.2 [0.2, 23.9] & +38.1 [25.2, 50.1] & +48.0 [37.6, 57.4] & +9.9 [$-$1.0, 20.7] \\
+\addlinespace
+Shove, 0.6 N s & feet only & +19.1 [6.2, 32.1] & $-$33.9 [$-$44.7, $-$23.0] & $-$17.7 [$-$29.1, $-$6.7] & +16.2 [5.7, 26.0] \\
+Shove, 0.6 N s & on line & +39.5 [27.7, 51.4] & +80.7 [75.1, 86.3] & +66.9 [57.3, 76.1] & $-$13.8 [$-$22.8, $-$5.2] \\}
+\newcommand{\RowsCompensation}{\multirow{4}{*}{Bar, 19 cm} & Full & 499/500 & 99.8 [98.9, 100.0] & -- & -- \\
+ & None & 0/500 & 0.0 [0.0, 0.8] & +99.8 [99.4, 100.0] & 499, 0 \\
+ & Angle term only & 367/500 & 73.4 [69.4, 77.1] & +26.4 [22.6, 30.4] & 133, 1 \\
+ & Previous-action term only & 0/500 & 0.0 [0.0, 0.8] & +99.8 [99.4, 100.0] & 499, 0 \\
+\addlinespace
+\multirow{4}{*}{Sill, 20 mm} & Full & 468/500 & 93.6 [91.1, 95.4] & -- & -- \\
+ & None & 328/500 & 65.6 [61.3, 69.6] & +28.0 [23.4, 32.6] & 161, 21 \\
+ & Angle term only & 442/500 & 88.4 [85.3, 90.9] & +5.2 [1.6, 8.8] & 57, 31 \\
+ & Previous-action term only & 353/500 & 70.6 [66.5, 74.4] & +23.0 [18.6, 27.4] & 133, 18 \\
+\addlinespace
+\multirow{4}{*}{Shove, 0.6 N s} & Full & 470/500 & 94.0 [91.6, 95.8] & -- & -- \\
+ & None & 300/500 & 60.0 [55.6, 64.2] & +34.0 [29.4, 38.8] & 185, 15 \\
+ & Angle term only & 485/500 & 97.0 [95.1, 98.2] & $-$3.0 [$-$5.4, $-$0.6] & 11, 26 \\
+ & Previous-action term only & 272/500 & 54.4 [50.0, 58.7] & +39.6 [34.6, 44.6] & 219, 21 \\}
+\newcommand{\RowsRobust}{\multirow{4}{*}{Bar} & Fixed edit & 99.3 & 0.0 & 100.0 & 98.3 & 99.7 & 78.3 & 99.0 & 100.0 & 92.3 \\
+ & LLM edits, median run & 92.7 & 0.0 & 89.3 & 87.0 & 89.7 & 59.7 & 91.0 & 94.7 & 54.7 \\
+ & CMA-ES, median run & 32.3 & 0.0 & 31.7 & 37.7 & 27.3 & 0.0 & 14.0 & 46.7 & 4.0 \\
+ & Unedited, best speed & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\addlinespace
+\multirow{4}{*}{Sill} & Fixed edit & 92.0 & 81.0 & 94.3 & 94.0 & 85.3 & 92.0 & 89.3 & 87.7 & 69.7 \\
+ & LLM edits, median run & 77.7 & 62.7 & 80.7 & 69.3 & 79.7 & 69.7 & 80.3 & 87.3 & 32.7 \\
+ & CMA-ES, median run & 72.3 & 38.3 & 73.3 & 70.7 & 66.3 & 40.3 & 74.3 & 69.3 & 45.0 \\
+ & Unedited, best speed & 20.7 & 7.3 & 26.3 & 26.3 & 21.0 & 32.3 & 26.0 & 17.3 & 22.3 \\
+\addlinespace
+\multirow{4}{*}{Shove} & Fixed edit & 97.3 & 89.7 & 94.7 & 92.0 & 97.7 & 95.7 & 93.3 & 97.3 & 65.0 \\
+ & LLM edits, median run & 87.3 & 61.0 & 87.0 & 82.7 & 93.7 & 92.3 & 89.7 & 94.7 & 60.7 \\
+ & CMA-ES, median run & 59.0 & 52.7 & 63.7 & 55.3 & 66.3 & 67.3 & 50.0 & 68.0 & 27.7 \\
+ & Unedited, best speed & 49.0 & 47.0 & 50.7 & 48.7 & 50.3 & 98.3 & 39.0 & 53.3 & 38.7 \\}
+\newcommand{\DecisionEditsSearch}{shown}
+\newcommand{\DecisionEditsSearchCount}{3 of 3}
+\newcommand{\DecisionEditsLLMCmds}{shown}
+\newcommand{\DecisionEditsLLMCmdsCount}{2 of 3}
+\newcommand{\DecisionLLMCmdsCmds}{shown}
+\newcommand{\DecisionLLMCmdsCmdsCount}{2 of 3}
+\newcommand{\DecisionEditsCmds}{shown}
+\newcommand{\DecisionEditsCmdsCount}{2 of 3}
+\newcommand{\SessionTriesAll}{1{,}028}
+\newcommand{\SessionTriesFewest}{8}
+\newcommand{\SessionTriesMost}{60}
+\newcommand{\ExtraCallsFewest}{one}
+\newcommand{\ExtraCallsMost}{three}
+\newcommand{\NarrowBarEditsMean}{90.5}
+\newcommand{\NarrowBarEditsCI}{[86.1, 94.5]}
+\newcommand{\NarrowBarEditsStrict}{0.0}
+\newcommand{\NarrowBarEditsStrictCI}{[0.0, 0.0]}
+\newcommand{\NarrowBarEditsLine}{79.0}
+\newcommand{\NarrowBarEditsLineCI}{[66.6, 90.3]}
+\newcommand{\NarrowBarEditsLowest}{83.5}
+\newcommand{\NarrowBarEditsHighest}{96.5}
+\newcommand{\NarrowBarEditsEightyRuns}{5}
+\newcommand{\NarrowBarEditsPractice}{10.0}
+\newcommand{\NarrowBarEditsUsed}{364}
+\newcommand{\NarrowBarEditsFirstRuns}{5}
+\newcommand{\NarrowBarEditsFirst}{90}
+\newcommand{\NarrowBarEditsTries}{29, 12, 42, 39, 60}
+\newcommand{\NarrowBarRandomMean}{26.4}
+\newcommand{\NarrowBarRandomCI}{[14.3, 39.5]}
+\newcommand{\NarrowBarRandomStrict}{0.0}
+\newcommand{\NarrowBarRandomStrictCI}{[0.0, 0.0]}
+\newcommand{\NarrowBarRandomLine}{17.7}
+\newcommand{\NarrowBarRandomLineCI}{[9.2, 27.4]}
+\newcommand{\NarrowBarRandomLowest}{0.0}
+\newcommand{\NarrowBarRandomHighest}{84.5}
+\newcommand{\NarrowBarRandomEightyRuns}{2}
+\newcommand{\NarrowBarRandomPractice}{2.5}
+\newcommand{\NarrowBarRandomUsed}{600}
+\newcommand{\NarrowBarRandomFirstRuns}{1}
+\newcommand{\NarrowBarRandomFirst}{over 600}
+\newcommand{\NarrowBarCMAMean}{39.2}
+\newcommand{\NarrowBarCMACI}{[27.4, 51.9]}
+\newcommand{\NarrowBarCMAStrict}{0.8}
+\newcommand{\NarrowBarCMAStrictCI}{[0.0, 1.7]}
+\newcommand{\NarrowBarCMALine}{27.0}
+\newcommand{\NarrowBarCMALineCI}{[19.4, 35.0]}
+\newcommand{\NarrowBarCMALowest}{0.0}
+\newcommand{\NarrowBarCMAHighest}{100.0}
+\newcommand{\NarrowBarCMAEightyRuns}{3}
+\newcommand{\NarrowBarCMAPractice}{4.9}
+\newcommand{\NarrowBarCMAUsed}{600}
+\newcommand{\NarrowBarCMAFirstRuns}{4}
+\newcommand{\NarrowBarCMAFirst}{over 600}
+\newcommand{\NarrowBarCMANoCompMean}{9.6}
+\newcommand{\NarrowBarCMANoCompCI}{[6.1, 13.2]}
+\newcommand{\NarrowBarCMANoCompStrict}{0.1}
+\newcommand{\NarrowBarCMANoCompStrictCI}{[0.0, 0.2]}
+\newcommand{\NarrowBarCMANoCompLine}{8.4}
+\newcommand{\NarrowBarCMANoCompLineCI}{[5.2, 11.8]}
+\newcommand{\NarrowBarCMANoCompLowest}{0.0}
+\newcommand{\NarrowBarCMANoCompHighest}{27.5}
+\newcommand{\NarrowBarCMANoCompEightyRuns}{0}
+\newcommand{\NarrowBarCMANoCompPractice}{1.6}
+\newcommand{\NarrowBarCMANoCompUsed}{600}
+\newcommand{\NarrowBarCMANoCompFirstRuns}{0}
+\newcommand{\NarrowBarCMANoCompFirst}{over 600}
+\newcommand{\NarrowBarCmdsMean}{66.1}
+\newcommand{\NarrowBarCmdsCI}{[49.9, 81.4]}
+\newcommand{\NarrowBarCmdsStrict}{66.1}
+\newcommand{\NarrowBarCmdsStrictCI}{[49.9, 81.4]}
+\newcommand{\NarrowBarCmdsLine}{0.0}
+\newcommand{\NarrowBarCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\NarrowBarCmdsLowest}{0.0}
+\newcommand{\NarrowBarCmdsHighest}{100.0}
+\newcommand{\NarrowBarCmdsEightyRuns}{10}
+\newcommand{\NarrowBarCmdsPractice}{6.9}
+\newcommand{\NarrowBarCmdsUsed}{600}
+\newcommand{\NarrowBarCmdsFirstRuns}{12}
+\newcommand{\NarrowBarCmdsFirst}{535}
+\newcommand{\NarrowBarLLMCmdsMean}{98.6}
+\newcommand{\NarrowBarLLMCmdsCI}{[96.8, 100.0]}
+\newcommand{\NarrowBarLLMCmdsStrict}{98.6}
+\newcommand{\NarrowBarLLMCmdsStrictCI}{[96.8, 100.0]}
+\newcommand{\NarrowBarLLMCmdsLine}{0.0}
+\newcommand{\NarrowBarLLMCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\NarrowBarLLMCmdsLowest}{95.0}
+\newcommand{\NarrowBarLLMCmdsHighest}{100.0}
+\newcommand{\NarrowBarLLMCmdsEightyRuns}{5}
+\newcommand{\NarrowBarLLMCmdsPractice}{10.0}
+\newcommand{\NarrowBarLLMCmdsUsed}{136}
+\newcommand{\NarrowBarLLMCmdsFirstRuns}{5}
+\newcommand{\NarrowBarLLMCmdsFirst}{110}
+\newcommand{\NarrowBarLLMCmdsTries}{16, 14, 14, 12, 12}
+\newcommand{\NarrowBarEditsMinusSearch}{+51.3}
+\newcommand{\NarrowBarEditsMinusSearchCI}{[38.0, 63.0]}
+\newcommand{\NarrowBarCMACompGain}{+29.6}
+\newcommand{\NarrowBarCMACompGainCI}{[16.9, 42.7]}
+\newcommand{\NarrowBarEditsMinusLLMCmds}{$-$8.1}
+\newcommand{\NarrowBarEditsMinusLLMCmdsCI}{[$-$12.7, $-$3.9]}
+\newcommand{\NarrowBarEditsMinusLLMCmdsStrict}{$-$98.6}
+\newcommand{\NarrowBarEditsMinusLLMCmdsStrictCI}{[$-$100.0, $-$96.6]}
+\newcommand{\NarrowBarEditsMinusLLMCmdsLine}{+79.0}
+\newcommand{\NarrowBarEditsMinusLLMCmdsLineCI}{[66.6, 89.6]}
+\newcommand{\NarrowBarEditsMinusCmds}{+24.4}
+\newcommand{\NarrowBarEditsMinusCmdsCI}{[8.7, 40.9]}
+\newcommand{\NarrowBarEditsMinusCmdsStrict}{$-$66.1}
+\newcommand{\NarrowBarEditsMinusCmdsStrictCI}{[$-$81.3, $-$49.9]}
+\newcommand{\NarrowBarEditsMinusCmdsLine}{+79.0}
+\newcommand{\NarrowBarEditsMinusCmdsLineCI}{[65.5, 90.3]}
+\newcommand{\NarrowBarLLMCmdsMinusCmds}{+32.5}
+\newcommand{\NarrowBarLLMCmdsMinusCmdsCI}{[17.1, 48.7]}
+\newcommand{\NarrowBarLLMCmdsMinusCmdsStrict}{+32.5}
+\newcommand{\NarrowBarLLMCmdsMinusCmdsStrictCI}{[17.1, 48.7]}
+\newcommand{\NarrowBarLLMCmdsMinusCmdsLine}{0.0}
+\newcommand{\NarrowBarLLMCmdsMinusCmdsLineCI}{[0.0, 0.0]}
+\newcommand{\NarrowBarEditsMinusCMANoComp}{+80.9}
+\newcommand{\NarrowBarEditsMinusCMANoCompCI}{[75.2, 86.2]}
+\newcommand{\NarrowBarEditsMinusCMANoCompStrict}{$-$0.1}
+\newcommand{\NarrowBarEditsMinusCMANoCompStrictCI}{[$-$0.2, 0.0]}
+\newcommand{\NarrowBarEditsMinusCMANoCompLine}{+70.6}
+\newcommand{\NarrowBarEditsMinusCMANoCompLineCI}{[57.1, 82.2]}
+\newcommand{\NarrowBarEditsMinusSearchStrict}{$-$0.8}
+\newcommand{\NarrowBarEditsMinusSearchStrictCI}{[$-$1.7, 0.0]}
+\newcommand{\NarrowBarEditsMinusSearchLine}{+52.0}
+\newcommand{\NarrowBarEditsMinusSearchLineCI}{[36.5, 65.7]}
+\newcommand{\NarrowBarCompFull}{498/500}
+\newcommand{\NarrowBarCompFullPct}{99.6}
+\newcommand{\NarrowBarCompFullCI}{[98.6, 99.9]}
+\newcommand{\NarrowBarCompNone}{0/500}
+\newcommand{\NarrowBarCompNonePct}{0.0}
+\newcommand{\NarrowBarCompNoneCI}{[0.0, 0.8]}
+\newcommand{\NarrowBarCompNoneCost}{+99.6}
+\newcommand{\NarrowBarCompNoneCostCI}{[99.0, 100.0]}
+\newcommand{\NarrowBarCompAngle}{365/500}
+\newcommand{\NarrowBarCompAnglePct}{73.0}
+\newcommand{\NarrowBarCompAngleCI}{[68.9, 76.7]}
+\newcommand{\NarrowBarCompAngleCost}{+26.6}
+\newcommand{\NarrowBarCompAngleCostCI}{[22.6, 30.6]}
+\newcommand{\NarrowBarCompLast}{0/500}
+\newcommand{\NarrowBarCompLastPct}{0.0}
+\newcommand{\NarrowBarCompLastCI}{[0.0, 0.8]}
+\newcommand{\NarrowBarCompLastCost}{+99.6}
+\newcommand{\NarrowBarCompLastCostCI}{[99.0, 100.0]}
+\newcommand{\NarrowBarCompMatters}{shown}
+\newcommand{\NarrowBarRobPubNominal}{99.3}
+\newcommand{\NarrowBarRobPubStrict}{0.0}
+\newcommand{\NarrowBarRobPubNoise}{100.0}
+\newcommand{\NarrowBarRobPubLight}{99.0}
+\newcommand{\NarrowBarRobPubHeavy}{99.7}
+\newcommand{\NarrowBarRobPubSlippery}{77.0}
+\newcommand{\NarrowBarRobPubGrippy}{99.7}
+\newcommand{\NarrowBarRobPubQuick}{100.0}
+\newcommand{\NarrowBarRobPubSlow}{89.0}
+\newcommand{\NarrowBarRobEditsNominal}{86.7}
+\newcommand{\NarrowBarRobEditsStrict}{0.0}
+\newcommand{\NarrowBarRobEditsNoise}{90.7}
+\newcommand{\NarrowBarRobEditsLight}{77.3}
+\newcommand{\NarrowBarRobEditsHeavy}{91.7}
+\newcommand{\NarrowBarRobEditsSlippery}{16.0}
+\newcommand{\NarrowBarRobEditsGrippy}{84.7}
+\newcommand{\NarrowBarRobEditsQuick}{97.7}
+\newcommand{\NarrowBarRobEditsSlow}{19.3}
+\newcommand{\NarrowBarRobCMANominal}{37.0}
+\newcommand{\NarrowBarRobCMAStrict}{6.7}
+\newcommand{\NarrowBarRobCMANoise}{38.3}
+\newcommand{\NarrowBarRobCMALight}{66.3}
+\newcommand{\NarrowBarRobCMAHeavy}{18.7}
+\newcommand{\NarrowBarRobCMASlippery}{0.0}
+\newcommand{\NarrowBarRobCMAGrippy}{38.3}
+\newcommand{\NarrowBarRobCMAQuick}{74.3}
+\newcommand{\NarrowBarRobCMASlow}{0.0}
+\newcommand{\NarrowBarRobUneditedNominal}{0.0}
+\newcommand{\NarrowBarRobUneditedStrict}{0.0}
+\newcommand{\NarrowBarRobUneditedNoise}{0.0}
+\newcommand{\NarrowBarRobUneditedLight}{0.0}
+\newcommand{\NarrowBarRobUneditedHeavy}{0.0}
+\newcommand{\NarrowBarRobUneditedSlippery}{0.0}
+\newcommand{\NarrowBarRobUneditedGrippy}{0.0}
+\newcommand{\NarrowBarRobUneditedQuick}{0.0}
+\newcommand{\NarrowBarRobUneditedSlow}{0.0}
+\newcommand{\NarrowSillEditsMean}{81.7}
+\newcommand{\NarrowSillEditsCI}{[77.8, 85.1]}
+\newcommand{\NarrowSillEditsStrict}{59.1}
+\newcommand{\NarrowSillEditsStrictCI}{[51.8, 67.0]}
+\newcommand{\NarrowSillEditsLine}{73.9}
+\newcommand{\NarrowSillEditsLineCI}{[66.8, 78.8]}
+\newcommand{\NarrowSillEditsLowest}{75.0}
+\newcommand{\NarrowSillEditsHighest}{86.0}
+\newcommand{\NarrowSillEditsEightyRuns}{3}
+\newcommand{\NarrowSillEditsPractice}{10.0}
+\newcommand{\NarrowSillEditsUsed}{470}
+\newcommand{\NarrowSillEditsFirstRuns}{5}
+\newcommand{\NarrowSillEditsFirst}{40}
+\newcommand{\NarrowSillEditsTries}{36, 57, 51, 55, 36}
+\newcommand{\NarrowSillRandomMean}{24.2}
+\newcommand{\NarrowSillRandomCI}{[15.0, 33.7]}
+\newcommand{\NarrowSillRandomStrict}{3.5}
+\newcommand{\NarrowSillRandomStrictCI}{[0.5, 7.0]}
+\newcommand{\NarrowSillRandomLine}{15.6}
+\newcommand{\NarrowSillRandomLineCI}{[8.8, 22.9]}
+\newcommand{\NarrowSillRandomLowest}{0.0}
+\newcommand{\NarrowSillRandomHighest}{61.0}
+\newcommand{\NarrowSillRandomEightyRuns}{0}
+\newcommand{\NarrowSillRandomPractice}{2.5}
+\newcommand{\NarrowSillRandomUsed}{600}
+\newcommand{\NarrowSillRandomFirstRuns}{0}
+\newcommand{\NarrowSillRandomFirst}{over 600}
+\newcommand{\NarrowSillCMAMean}{68.6}
+\newcommand{\NarrowSillCMACI}{[61.9, 75.0]}
+\newcommand{\NarrowSillCMAStrict}{25.2}
+\newcommand{\NarrowSillCMAStrictCI}{[16.8, 34.2]}
+\newcommand{\NarrowSillCMALine}{53.5}
+\newcommand{\NarrowSillCMALineCI}{[45.0, 62.1]}
+\newcommand{\NarrowSillCMALowest}{35.5}
+\newcommand{\NarrowSillCMAHighest}{90.5}
+\newcommand{\NarrowSillCMAEightyRuns}{4}
+\newcommand{\NarrowSillCMAPractice}{7.9}
+\newcommand{\NarrowSillCMAUsed}{600}
+\newcommand{\NarrowSillCMAFirstRuns}{13}
+\newcommand{\NarrowSillCMAFirst}{405}
+\newcommand{\NarrowSillCMANoCompMean}{66.2}
+\newcommand{\NarrowSillCMANoCompCI}{[60.3, 71.1]}
+\newcommand{\NarrowSillCMANoCompStrict}{31.8}
+\newcommand{\NarrowSillCMANoCompStrictCI}{[23.6, 40.0]}
+\newcommand{\NarrowSillCMANoCompLine}{43.2}
+\newcommand{\NarrowSillCMANoCompLineCI}{[35.6, 51.0]}
+\newcommand{\NarrowSillCMANoCompLowest}{26.5}
+\newcommand{\NarrowSillCMANoCompHighest}{81.5}
+\newcommand{\NarrowSillCMANoCompEightyRuns}{2}
+\newcommand{\NarrowSillCMANoCompPractice}{8.3}
+\newcommand{\NarrowSillCMANoCompUsed}{600}
+\newcommand{\NarrowSillCMANoCompFirstRuns}{17}
+\newcommand{\NarrowSillCMANoCompFirst}{230}
+\newcommand{\NarrowSillCmdsMean}{80.6}
+\newcommand{\NarrowSillCmdsCI}{[71.1, 89.3]}
+\newcommand{\NarrowSillCmdsStrict}{75.2}
+\newcommand{\NarrowSillCmdsStrictCI}{[61.9, 86.8]}
+\newcommand{\NarrowSillCmdsLine}{6.8}
+\newcommand{\NarrowSillCmdsLineCI}{[3.5, 10.2]}
+\newcommand{\NarrowSillCmdsLowest}{30.0}
+\newcommand{\NarrowSillCmdsHighest}{100.0}
+\newcommand{\NarrowSillCmdsEightyRuns}{12}
+\newcommand{\NarrowSillCmdsPractice}{8.8}
+\newcommand{\NarrowSillCmdsUsed}{600}
+\newcommand{\NarrowSillCmdsFirstRuns}{16}
+\newcommand{\NarrowSillCmdsFirst}{285}
+\newcommand{\NarrowSillLLMCmdsMean}{99.5}
+\newcommand{\NarrowSillLLMCmdsCI}{[98.5, 100.0]}
+\newcommand{\NarrowSillLLMCmdsStrict}{99.2}
+\newcommand{\NarrowSillLLMCmdsStrictCI}{[97.6, 100.0]}
+\newcommand{\NarrowSillLLMCmdsLine}{1.2}
+\newcommand{\NarrowSillLLMCmdsLineCI}{[0.0, 3.6]}
+\newcommand{\NarrowSillLLMCmdsLowest}{97.5}
+\newcommand{\NarrowSillLLMCmdsHighest}{100.0}
+\newcommand{\NarrowSillLLMCmdsEightyRuns}{5}
+\newcommand{\NarrowSillLLMCmdsPractice}{10.0}
+\newcommand{\NarrowSillLLMCmdsUsed}{240}
+\newcommand{\NarrowSillLLMCmdsFirstRuns}{5}
+\newcommand{\NarrowSillLLMCmdsFirst}{70}
+\newcommand{\NarrowSillLLMCmdsTries}{38, 16, 17, 25, 24}
+\newcommand{\NarrowSillEditsMinusSearch}{+13.1}
+\newcommand{\NarrowSillEditsMinusSearchCI}{[5.8, 20.6]}
+\newcommand{\NarrowSillCMACompGain}{+2.4}
+\newcommand{\NarrowSillCMACompGainCI}{[$-$6.0, 10.9]}
+\newcommand{\NarrowSillEditsMinusLLMCmds}{$-$17.8}
+\newcommand{\NarrowSillEditsMinusLLMCmdsCI}{[$-$21.7, $-$14.3]}
+\newcommand{\NarrowSillEditsMinusLLMCmdsStrict}{$-$40.1}
+\newcommand{\NarrowSillEditsMinusLLMCmdsStrictCI}{[$-$47.7, $-$32.1]}
+\newcommand{\NarrowSillEditsMinusLLMCmdsLine}{+72.7}
+\newcommand{\NarrowSillEditsMinusLLMCmdsLineCI}{[65.9, 78.5]}
+\newcommand{\NarrowSillEditsMinusCmds}{+1.1}
+\newcommand{\NarrowSillEditsMinusCmdsCI}{[$-$8.4, 11.2]}
+\newcommand{\NarrowSillEditsMinusCmdsStrict}{$-$16.1}
+\newcommand{\NarrowSillEditsMinusCmdsStrictCI}{[$-$30.1, $-$0.6]}
+\newcommand{\NarrowSillEditsMinusCmdsLine}{+67.2}
+\newcommand{\NarrowSillEditsMinusCmdsLineCI}{[59.8, 73.5]}
+\newcommand{\NarrowSillLLMCmdsMinusCmds}{+18.9}
+\newcommand{\NarrowSillLLMCmdsMinusCmdsCI}{[10.1, 28.5]}
+\newcommand{\NarrowSillLLMCmdsMinusCmdsStrict}{+24.0}
+\newcommand{\NarrowSillLLMCmdsMinusCmdsStrictCI}{[12.2, 37.7]}
+\newcommand{\NarrowSillLLMCmdsMinusCmdsLine}{$-$5.5}
+\newcommand{\NarrowSillLLMCmdsMinusCmdsLineCI}{[$-$9.5, $-$1.5]}
+\newcommand{\NarrowSillEditsMinusCMANoComp}{+15.5}
+\newcommand{\NarrowSillEditsMinusCMANoCompCI}{[9.3, 22.2]}
+\newcommand{\NarrowSillEditsMinusCMANoCompStrict}{+27.4}
+\newcommand{\NarrowSillEditsMinusCMANoCompStrictCI}{[16.2, 38.5]}
+\newcommand{\NarrowSillEditsMinusCMANoCompLine}{+30.7}
+\newcommand{\NarrowSillEditsMinusCMANoCompLineCI}{[20.8, 40.1]}
+\newcommand{\NarrowSillEditsMinusSearchStrict}{+33.9}
+\newcommand{\NarrowSillEditsMinusSearchStrictCI}{[22.7, 45.5]}
+\newcommand{\NarrowSillEditsMinusSearchLine}{+20.4}
+\newcommand{\NarrowSillEditsMinusSearchLineCI}{[9.9, 30.5]}
+\newcommand{\NarrowSillCompFull}{470/500}
+\newcommand{\NarrowSillCompFullPct}{94.0}
+\newcommand{\NarrowSillCompFullCI}{[91.6, 95.8]}
+\newcommand{\NarrowSillCompNone}{344/500}
+\newcommand{\NarrowSillCompNonePct}{68.8}
+\newcommand{\NarrowSillCompNoneCI}{[64.6, 72.7]}
+\newcommand{\NarrowSillCompNoneCost}{+25.2}
+\newcommand{\NarrowSillCompNoneCostCI}{[20.6, 29.8]}
+\newcommand{\NarrowSillCompAngle}{452/500}
+\newcommand{\NarrowSillCompAnglePct}{90.4}
+\newcommand{\NarrowSillCompAngleCI}{[87.5, 92.7]}
+\newcommand{\NarrowSillCompAngleCost}{+3.6}
+\newcommand{\NarrowSillCompAngleCostCI}{[0.2, 7.0]}
+\newcommand{\NarrowSillCompLast}{364/500}
+\newcommand{\NarrowSillCompLastPct}{72.8}
+\newcommand{\NarrowSillCompLastCI}{[68.7, 76.5]}
+\newcommand{\NarrowSillCompLastCost}{+21.2}
+\newcommand{\NarrowSillCompLastCostCI}{[16.6, 25.6]}
+\newcommand{\NarrowSillCompMatters}{shown}
+\newcommand{\NarrowSillRobPubNominal}{94.3}
+\newcommand{\NarrowSillRobPubStrict}{83.0}
+\newcommand{\NarrowSillRobPubNoise}{91.7}
+\newcommand{\NarrowSillRobPubLight}{94.0}
+\newcommand{\NarrowSillRobPubHeavy}{90.0}
+\newcommand{\NarrowSillRobPubSlippery}{94.3}
+\newcommand{\NarrowSillRobPubGrippy}{90.3}
+\newcommand{\NarrowSillRobPubQuick}{90.3}
+\newcommand{\NarrowSillRobPubSlow}{68.3}
+\newcommand{\NarrowSillRobEditsNominal}{87.7}
+\newcommand{\NarrowSillRobEditsStrict}{63.0}
+\newcommand{\NarrowSillRobEditsNoise}{82.0}
+\newcommand{\NarrowSillRobEditsLight}{76.3}
+\newcommand{\NarrowSillRobEditsHeavy}{89.3}
+\newcommand{\NarrowSillRobEditsSlippery}{77.0}
+\newcommand{\NarrowSillRobEditsGrippy}{82.0}
+\newcommand{\NarrowSillRobEditsQuick}{84.7}
+\newcommand{\NarrowSillRobEditsSlow}{61.0}
+\newcommand{\NarrowSillRobCMANominal}{74.3}
+\newcommand{\NarrowSillRobCMAStrict}{42.7}
+\newcommand{\NarrowSillRobCMANoise}{72.7}
+\newcommand{\NarrowSillRobCMALight}{76.0}
+\newcommand{\NarrowSillRobCMAHeavy}{74.3}
+\newcommand{\NarrowSillRobCMASlippery}{39.3}
+\newcommand{\NarrowSillRobCMAGrippy}{74.3}
+\newcommand{\NarrowSillRobCMAQuick}{68.7}
+\newcommand{\NarrowSillRobCMASlow}{40.7}
+\newcommand{\NarrowSillRobUneditedNominal}{22.7}
+\newcommand{\NarrowSillRobUneditedStrict}{6.0}
+\newcommand{\NarrowSillRobUneditedNoise}{21.7}
+\newcommand{\NarrowSillRobUneditedLight}{24.0}
+\newcommand{\NarrowSillRobUneditedHeavy}{29.3}
+\newcommand{\NarrowSillRobUneditedSlippery}{28.3}
+\newcommand{\NarrowSillRobUneditedGrippy}{19.7}
+\newcommand{\NarrowSillRobUneditedQuick}{18.0}
+\newcommand{\NarrowSillRobUneditedSlow}{19.7}
+\newcommand{\RowsNarrowSearch}{\multirow{6}{*}{Bar, 19 cm} & LLM, weight edits & 5 & 90.5 [86.1, 94.5] & 0.0 & 79.0 & 5 & 364 & 5 & 90 \\
+ & Random search, weight edits & 20 & 26.4 [14.3, 39.5] & 0.0 & 17.7 & 2 & 600 & 1 & over 600 \\
+ & CMA-ES, weight edits & 20 & 39.2 [27.4, 51.9] & 0.8 & 27.0 & 3 & 600 & 4 & over 600 \\
+ & CMA-ES, no compensation & 20 & 9.6 [6.1, 13.2] & 0.1 & 8.4 & 0 & 600 & 0 & over 600 \\
+ & Random search, commands & 20 & 66.1 [49.9, 81.4] & 66.1 & 0.0 & 10 & 600 & 12 & 535 \\
+ & LLM, commands & 5 & 98.6 [96.8, 100.0] & 98.6 & 0.0 & 5 & 136 & 5 & 110 \\
+\addlinespace
+\multirow{6}{*}{Sill, 20 mm} & LLM, weight edits & 5 & 81.7 [77.8, 85.1] & 59.1 & 73.9 & 3 & 470 & 5 & 40 \\
+ & Random search, weight edits & 20 & 24.2 [15.0, 33.7] & 3.5 & 15.6 & 0 & 600 & 0 & over 600 \\
+ & CMA-ES, weight edits & 20 & 68.6 [61.9, 75.0] & 25.2 & 53.5 & 4 & 600 & 13 & 405 \\
+ & CMA-ES, no compensation & 20 & 66.2 [60.3, 71.1] & 31.8 & 43.2 & 2 & 600 & 17 & 230 \\
+ & Random search, commands & 20 & 80.6 [71.1, 89.3] & 75.2 & 6.8 & 12 & 600 & 16 & 285 \\
+ & LLM, commands & 5 & 99.5 [98.5, 100.0] & 99.2 & 1.2 & 5 & 240 & 5 & 70 \\}
+\newcommand{\RowsNarrowContrast}{Bar, 19 cm & main measure & +51.3 [38.0, 63.0] & $-$8.1 [$-$12.7, $-$3.9] & +24.4 [8.7, 40.9] & +32.5 [17.1, 48.7] \\
+Sill, 20 mm & main measure & +13.1 [5.8, 20.6] & $-$17.8 [$-$21.7, $-$14.3] & +1.1 [$-$8.4, 11.2] & +18.9 [10.1, 28.5] \\}
+\newcommand{\RowsNarrowSecondReadings}{Bar, 19 cm & feet only & $-$0.8 [$-$1.7, 0.0] & $-$98.6 [$-$100.0, $-$96.6] & $-$66.1 [$-$81.3, $-$49.9] & +32.5 [17.1, 48.7] \\
+Bar, 19 cm & on line & +52.0 [36.5, 65.7] & +79.0 [66.6, 89.6] & +79.0 [65.5, 90.3] & 0.0 [0.0, 0.0] \\
+\addlinespace
+Sill, 20 mm & feet only & +33.9 [22.7, 45.5] & $-$40.1 [$-$47.7, $-$32.1] & $-$16.1 [$-$30.1, $-$0.6] & +24.0 [12.2, 37.7] \\
+Sill, 20 mm & on line & +20.4 [9.9, 30.5] & +72.7 [65.9, 78.5] & +67.2 [59.8, 73.5] & $-$5.5 [$-$9.5, $-$1.5] \\}
+\newcommand{\RowsNarrowCompensation}{\multirow{4}{*}{Bar, 19 cm} & Full & 498/500 & 99.6 [98.6, 99.9] & -- & -- \\
+ & None & 0/500 & 0.0 [0.0, 0.8] & +99.6 [99.0, 100.0] & 498, 0 \\
+ & Angle term only & 365/500 & 73.0 [68.9, 76.7] & +26.6 [22.6, 30.6] & 135, 2 \\
+ & Previous-action term only & 0/500 & 0.0 [0.0, 0.8] & +99.6 [99.0, 100.0] & 498, 0 \\
+\addlinespace
+\multirow{4}{*}{Sill, 20 mm} & Full & 470/500 & 94.0 [91.6, 95.8] & -- & -- \\
+ & None & 344/500 & 68.8 [64.6, 72.7] & +25.2 [20.6, 29.8] & 147, 21 \\
+ & Angle term only & 452/500 & 90.4 [87.5, 92.7] & +3.6 [0.2, 7.0] & 46, 28 \\
+ & Previous-action term only & 364/500 & 72.8 [68.7, 76.5] & +21.2 [16.6, 25.6] & 130, 24 \\}
+\newcommand{\RowsNarrowRobust}{\multirow{4}{*}{Bar} & Fixed edit & 99.3 & 0.0 & 100.0 & 99.0 & 99.7 & 77.0 & 99.7 & 100.0 & 89.0 \\
+ & LLM edits, median run & 86.7 & 0.0 & 90.7 & 77.3 & 91.7 & 16.0 & 84.7 & 97.7 & 19.3 \\
+ & CMA-ES, median run & 37.0 & 6.7 & 38.3 & 66.3 & 18.7 & 0.0 & 38.3 & 74.3 & 0.0 \\
+ & Unedited, best speed & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\addlinespace
+\multirow{4}{*}{Sill} & Fixed edit & 94.3 & 83.0 & 91.7 & 94.0 & 90.0 & 94.3 & 90.3 & 90.3 & 68.3 \\
+ & LLM edits, median run & 87.7 & 63.0 & 82.0 & 76.3 & 89.3 & 77.0 & 82.0 & 84.7 & 61.0 \\
+ & CMA-ES, median run & 74.3 & 42.7 & 72.7 & 76.0 & 74.3 & 39.3 & 74.3 & 68.7 & 40.7 \\
+ & Unedited, best speed & 22.7 & 6.0 & 21.7 & 24.0 & 29.3 & 28.3 & 19.7 & 18.0 & 19.7 \\}
+\newcommand{\NarrowBarEditsAside}{13}
+\newcommand{\NarrowBarRandomAside}{33}
+\newcommand{\NarrowBarCMAAside}{31}
+\newcommand{\NarrowBarCMANoCompAside}{12}
+\newcommand{\NarrowBarCmdsAside}{100}
+\newcommand{\NarrowBarLLMCmdsAside}{100}
+\newcommand{\NarrowSillEditsAside}{10}
+\newcommand{\NarrowSillEditsUntouched}{0}
+\newcommand{\NarrowSillRandomAside}{36}
+\newcommand{\NarrowSillRandomUntouched}{3}
+\newcommand{\NarrowSillCMAAside}{22}
+\newcommand{\NarrowSillCMAUntouched}{0}
+\newcommand{\NarrowSillCMANoCompAside}{35}
+\newcommand{\NarrowSillCMANoCompUntouched}{0}
+\newcommand{\NarrowSillCmdsAside}{92}
+\newcommand{\NarrowSillCmdsUntouched}{59}
+\newcommand{\NarrowSillLLMCmdsAside}{99}
+\newcommand{\NarrowSillLLMCmdsUntouched}{87}
+\newcommand{\BarEditsPasses}{898}
+\newcommand{\BarEditsStrictPasses}{0}
+\newcommand{\BarRandomPasses}{1{,}084}
+\newcommand{\BarRandomStrictPasses}{0}
+\newcommand{\BarCMAPasses}{1{,}619}
+\newcommand{\BarCMAStrictPasses}{3}
+\newcommand{\BarCMANoCompPasses}{420}
+\newcommand{\BarCMANoCompStrictPasses}{0}
+\newcommand{\BarCmdsPasses}{0}
+\newcommand{\BarCmdsStrictPasses}{0}
+\newcommand{\BarLLMCmdsPasses}{0}
+\newcommand{\BarLLMCmdsStrictPasses}{0}
+\newcommand{\SillEditsPasses}{787}
+\newcommand{\SillEditsStrictPasses}{606}
+\newcommand{\SillRandomPasses}{896}
+\newcommand{\SillRandomStrictPasses}{146}
+\newcommand{\SillCMAPasses}{2{,}681}
+\newcommand{\SillCMAStrictPasses}{1{,}085}
+\newcommand{\SillCMANoCompPasses}{2{,}904}
+\newcommand{\SillCMANoCompStrictPasses}{1{,}646}
+\newcommand{\SillCmdsPasses}{1{,}145}
+\newcommand{\SillCmdsStrictPasses}{609}
+\newcommand{\SillLLMCmdsPasses}{404}
+\newcommand{\SillLLMCmdsStrictPasses}{119}
+\newcommand{\ShoveEditsPasses}{866}
+\newcommand{\ShoveEditsStrictPasses}{586}
+\newcommand{\ShoveRandomPasses}{741}
+\newcommand{\ShoveRandomStrictPasses}{0}
+\newcommand{\ShoveCMAPasses}{2{,}237}
+\newcommand{\ShoveCMAStrictPasses}{1{,}578}
+\newcommand{\ShoveCMANoCompPasses}{2{,}539}
+\newcommand{\ShoveCMANoCompStrictPasses}{2{,}134}
+\newcommand{\ShoveCmdsPasses}{3{,}479}
+\newcommand{\ShoveCmdsStrictPasses}{3{,}054}
+\newcommand{\ShoveLLMCmdsPasses}{978}
+\newcommand{\ShoveLLMCmdsStrictPasses}{925}
+\newcommand{\NarrowBarEditsMinusSearchFourSessions}{+53.0}
+\newcommand{\NarrowBarEditsMinusSearchFourSessionsCI}{[39.9, 64.6]}
+\newcommand{\NarrowParallelExtra}{34}
+\newcommand{\NarrowParallelOf}{60}
+\newcommand{\NarrowParallelShared}{56}
+\newcommand{\RepeatRuns}{24}
+\newcommand{\RepeatSame}{two}

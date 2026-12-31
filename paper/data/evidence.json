@@ -1,0 +1,1093 @@
+{
+ "second": {
+  "low-bar": {
+   "edit": 100,
+   "fell": 0,
+   "walk": 0,
+   "walk_speed": 0.1,
+   "speeds": {
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+    "0.4": 0
+   },
+   "n": 100,
+   "paired": [
+    100,
+    0,
+    1.5777218104420236e-30
+   ]
+  },
+  "sill": {
+   "edit": 94,
+   "fell": 5,
+   "walk": 28,
+   "walk_speed": 0.3,
+   "speeds": {
+    "0.1": 13,
+    "0.2": 22,
+    "0.3": 28,
+    "0.4": 20
+   },
+   "n": 100,
+   "paired": [
+    66,
+    0,
+    2.710505431213761e-20
+   ]
+  },
+  "shove": {
+   "edit": 97,
+   "fell": 3,
+   "walk": 48,
+   "walk_speed": 0.1,
+   "speeds": {
+    "0.1": 48,
+    "0.2": 14,
+    "0.3": 15,
+    "0.4": 16
+   },
+   "n": 100,
+   "paired": [
+    49,
+    0,
+    3.552713678800501e-15
+   ],
+   "other": 37
+  },
+  "sensor": {
+   "edit": 100,
+   "fell": 0,
+   "walk": 33,
+   "walk_speed": 0.4,
+   "speeds": {
+    "0.1": 0,
+    "0.2": 5,
+    "0.3": 14,
+    "0.4": 33
+   },
+   "n": 100,
+   "paired": [
+    67,
+    0,
+    1.3552527156068805e-20
+   ]
+  },
+  "motor": {
+   "edit": 100,
+   "fell": 0,
+   "walk": 0,
+   "walk_speed": 0.1,
+   "speeds": {
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+    "0.4": 0
+   },
+   "n": 100,
+   "paired": [
+    100,
+    0,
+    1.5777218104420236e-30
+   ]
+  },
+  "groove": {
+   "edit": 100,
+   "fell": 0,
+   "walk": 0,
+   "walk_speed": 0.1,
+   "speeds": {
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+    "0.4": 0
+   },
+   "n": 100,
+   "paired": [
+    100,
+    0,
+    1.5777218104420236e-30
+   ]
+  }
+ },
+ "first": {
+  "low-bar": {
+   "edit": 100,
+   "walk": 0,
+   "walk_speed": 0.1,
+   "other": 8,
+   "other_name": "zhoumiaosen/microduck-running",
+   "n": 100,
+   "paired_other": [
+    92,
+    0,
+    4.0389678347315804e-28
+   ],
+   "paired_walk": [
+    100,
+    0,
+    1.5777218104420236e-30
+   ]
+  },
+  "sill": {
+   "edit": 92,
+   "walk": 22,
+   "walk_speed": 0.3,
+   "other": 85,
+   "other_name": "DenRakEiw/microduck-kessel-run",
+   "n": 100,
+   "paired_other": [
+    12,
+    5,
+    0.143463134765625
+   ],
+   "paired_walk": [
+    72,
+    2,
+    2.939204326972422e-19
+   ]
+  },
+  "shove": {
+   "edit": 56,
+   "walk": 45,
+   "walk_speed": 0.1,
+   "other": 33,
+   "other_name": "koyogi-hf/microduck-policy-run3",
+   "n": 100,
+   "paired_other": [
+    36,
+    13,
+    0.001402688503695515
+   ],
+   "paired_walk": [
+    35,
+    24,
+    0.19252645776146274
+   ]
+  }
+ },
+ "published": {
+  "names": 59,
+  "files": 52
+ },
+ "extra": [
+  [
+   "groove",
+   "half the grip",
+   50,
+   0,
+   50
+  ],
+  [
+   "groove",
+   "battery at 6.4 V",
+   50,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "18 cm",
+   50,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "17 cm",
+   50,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "16 cm",
+   50,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "15 cm",
+   23,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "half the grip",
+   39,
+   0,
+   50
+  ],
+  [
+   "low-bar",
+   "battery at 6.4 V",
+   49,
+   0,
+   50
+  ],
+  [
+   "motor",
+   "half the grip",
+   50,
+   0,
+   50
+  ],
+  [
+   "motor",
+   "battery at 6.4 V",
+   50,
+   0,
+   50
+  ],
+  [
+   "sensor",
+   "+0.3 rad",
+   44,
+   41,
+   50
+  ],
+  [
+   "sensor",
+   "no fault",
+   7,
+   47,
+   50
+  ],
+  [
+   "sensor",
+   "half the grip",
+   50,
+   6,
+   50
+  ],
+  [
+   "sensor",
+   "battery at 6.4 V",
+   50,
+   24,
+   50
+  ],
+  [
+   "shove",
+   "0.4 N s",
+   50,
+   39,
+   50
+  ],
+  [
+   "shove",
+   "0.8 N s",
+   31,
+   15,
+   50
+  ],
+  [
+   "shove",
+   "1.0 N s",
+   19,
+   4,
+   50
+  ],
+  [
+   "shove",
+   "half the grip",
+   47,
+   50,
+   50
+  ],
+  [
+   "shove",
+   "battery at 6.4 V",
+   43,
+   15,
+   50
+  ],
+  [
+   "sill",
+   "16 mm",
+   49,
+   28,
+   50
+  ],
+  [
+   "sill",
+   "25 mm",
+   33,
+   4,
+   50
+  ],
+  [
+   "sill",
+   "30 mm",
+   15,
+   0,
+   50
+  ],
+  [
+   "sill",
+   "half the grip",
+   47,
+   13,
+   50
+  ],
+  [
+   "sill",
+   "battery at 6.4 V",
+   47,
+   6,
+   50
+  ]
+ ],
+ "head": {
+  "mean": 5.6,
+  "most": 17.1,
+  "starts": 100,
+  "n": 100
+ },
+ "lift": 13.1,
+ "journal": {
+  "groove": {
+   "entries": 6,
+   "unedited": 1,
+   "rollouts": 60,
+   "passed": [
+    0,
+    10,
+    10,
+    10,
+    10,
+    0
+   ],
+   "of": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "low-bar": {
+   "entries": 7,
+   "unedited": 2,
+   "rollouts": 70,
+   "passed": [
+    0,
+    0,
+    6,
+    10,
+    10,
+    10,
+    10
+   ],
+   "of": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "motor": {
+   "entries": 2,
+   "unedited": 1,
+   "rollouts": 20,
+   "passed": [
+    0,
+    10
+   ],
+   "of": [
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    true
+   ]
+  },
+  "ramp": {
+   "entries": 33,
+   "unedited": 2,
+   "rollouts": 330,
+   "passed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "of": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "sensor": {
+   "entries": 2,
+   "unedited": 1,
+   "rollouts": 20,
+   "passed": [
+    0,
+    10
+   ],
+   "of": [
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    true
+   ]
+  },
+  "shove": {
+   "entries": 33,
+   "unedited": 2,
+   "rollouts": 510,
+   "passed": [
+    2,
+    1,
+    5,
+    1,
+    4,
+    6,
+    1,
+    5,
+    5,
+    4,
+    8,
+    7,
+    9,
+    5,
+    4,
+    7,
+    8,
+    7,
+    7,
+    7,
+    5,
+    9,
+    8,
+    5,
+    21,
+    29,
+    27,
+    27,
+    17,
+    26,
+    20,
+    28,
+    23
+   ],
+   "of": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "edited": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "sill": {
+   "entries": 25,
+   "unedited": 2,
+   "rollouts": 250,
+   "passed": [
+    8,
+    8,
+    5,
+    8,
+    6,
+    1,
+    2,
+    3,
+    6,
+    0,
+    3,
+    5,
+    5,
+    5,
+    6,
+    8,
+    10,
+    7,
+    7,
+    1,
+    6,
+    9,
+    9,
+    9,
+    8
+   ],
+   "of": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "edited": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "walk_parameters": 199951,
+ "recipes": {
+  "low-bar": {
+   "changed_bytes": {
+    "mlp.0.weight": 0,
+    "mlp.0.bias": 512,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 0,
+    "mlp.6.bias": 8
+   },
+   "wrapper": 24,
+   "edits": [
+    {
+     "op": "pose",
+     "joint": "neck_pitch",
+     "add": -1.3
+    },
+    {
+     "op": "pose",
+     "joint": "head_pitch",
+     "add": 1.0
+    },
+    {
+     "op": "pose",
+     "joint": "left_hip_pitch",
+     "add": 0.45
+    },
+    {
+     "op": "pose",
+     "joint": "right_hip_pitch",
+     "add": -0.45
+    },
+    {
+     "op": "pose",
+     "joint": "left_knee",
+     "add": 0.8
+    },
+    {
+     "op": "pose",
+     "joint": "right_knee",
+     "add": -0.8
+    },
+    {
+     "op": "pose",
+     "joint": "left_ankle",
+     "add": 0.35
+    },
+    {
+     "op": "pose",
+     "joint": "right_ankle",
+     "add": -0.35
+    }
+   ],
+   "command": 0.2,
+   "tensors": [
+    "mlp.0.bias",
+    "mlp.6.bias"
+   ],
+   "parameters": 520
+  },
+  "sill": {
+   "changed_bytes": {
+    "mlp.0.weight": 0,
+    "mlp.0.bias": 512,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 512,
+    "mlp.6.bias": 6
+   },
+   "wrapper": 18,
+   "edits": [
+    {
+     "op": "pose",
+     "joint": "neck_pitch",
+     "add": -0.3
+    },
+    {
+     "op": "pose",
+     "joint": "head_pitch",
+     "add": 0.3
+    },
+    {
+     "op": "pose",
+     "joint": "left_ankle",
+     "add": -0.12
+    },
+    {
+     "op": "pose",
+     "joint": "right_ankle",
+     "add": 0.12
+    },
+    {
+     "op": "swing",
+     "joint": "left_knee",
+     "by": 1.6,
+     "around": -0.3
+    },
+    {
+     "op": "swing",
+     "joint": "right_knee",
+     "by": 1.6,
+     "around": 0.3
+    },
+    {
+     "op": "swing",
+     "joint": "left_ankle",
+     "by": 1.5,
+     "around": -0.15
+    },
+    {
+     "op": "swing",
+     "joint": "right_ankle",
+     "by": 1.5,
+     "around": 0.15
+    }
+   ],
+   "command": 0.2,
+   "tensors": [
+    "mlp.0.bias",
+    "mlp.6.bias",
+    "mlp.6.weight"
+   ],
+   "parameters": 1030
+  },
+  "shove": {
+   "changed_bytes": {
+    "mlp.0.weight": 0,
+    "mlp.0.bias": 512,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 0,
+    "mlp.6.bias": 2
+   },
+   "wrapper": 6,
+   "edits": [
+    {
+     "op": "pose",
+     "joint": "left_hip_roll",
+     "add": 0.25
+    },
+    {
+     "op": "pose",
+     "joint": "right_hip_roll",
+     "add": -0.25
+    }
+   ],
+   "command": 0.1,
+   "tensors": [
+    "mlp.0.bias",
+    "mlp.6.bias"
+   ],
+   "parameters": 514
+  },
+  "sensor": {
+   "changed_bytes": {
+    "mlp.0.weight": 0,
+    "mlp.0.bias": 512,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 0,
+    "mlp.6.bias": 0
+   },
+   "wrapper": 1,
+   "edits": [
+    {
+     "op": "sense",
+     "input": "angle:left_hip_roll",
+     "add": -0.5
+    }
+   ],
+   "command": 0.2,
+   "tensors": [
+    "mlp.0.bias"
+   ],
+   "parameters": 512
+  },
+  "motor": {
+   "changed_bytes": {
+    "mlp.0.weight": 512,
+    "mlp.0.bias": 512,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 128,
+    "mlp.6.bias": 1
+   },
+   "wrapper": 2,
+   "edits": [
+    {
+     "op": "swing",
+     "joint": "left_knee",
+     "by": -1.0,
+     "around": 0.0
+    },
+    {
+     "op": "sense",
+     "input": "last:left_knee",
+     "by": -1.0
+    }
+   ],
+   "command": 0.2,
+   "tensors": [
+    "mlp.0.bias",
+    "mlp.0.weight",
+    "mlp.6.bias",
+    "mlp.6.weight"
+   ],
+   "parameters": 1153
+  },
+  "groove": {
+   "changed_bytes": {
+    "mlp.0.weight": 0,
+    "mlp.0.bias": 0,
+    "mlp.2.weight": 0,
+    "mlp.2.bias": 0,
+    "mlp.4.weight": 0,
+    "mlp.4.bias": 0,
+    "mlp.6.weight": 128,
+    "mlp.6.bias": 1
+   },
+   "wrapper": 1,
+   "edits": [
+    {
+     "op": "mix",
+     "joint": "head_pitch",
+     "from": "left_knee",
+     "by": 0.9
+    }
+   ],
+   "command": 0.2,
+   "tensors": [
+    "mlp.6.bias",
+    "mlp.6.weight"
+   ],
+   "parameters": 129
+  }
+ },
+ "pilot": {
+  "offset none": [
+   27,
+   50
+  ],
+  "offset script": [
+   41,
+   50
+  ],
+  "offset told": [
+   50,
+   50
+  ],
+  "motor none": [
+   25,
+   50
+  ],
+  "motor script": [
+   45,
+   50
+  ],
+  "motor told": [
+   46,
+   50
+  ],
+  "motor+speed none": [
+   20,
+   50
+  ],
+  "motor+speed script": [
+   45,
+   50
+  ],
+  "motor+speed told": [
+   46,
+   50
+  ],
+  "torque none": [
+   46,
+   50
+  ],
+  "torque script": [
+   44,
+   50
+  ],
+  "torque told": [
+   44,
+   50
+  ]
+ },
+ "mass": 0.821,
+ "mujoco": "4.2.0",
+ "sessions": {
+  "low-bar": [
+   29,
+   12,
+   42,
+   39,
+   60
+  ],
+  "sill": [
+   36,
+   57,
+   51,
+   55,
+   36
+  ],
+  "shove": [
+   40,
+   44,
+   53,
+   28,
+   8
+  ]
+ },
+ "parallel": [
+  34,
+  60
+ ],
+ "one_extra": 12,
+ "center": {
+  "hip_roll": 0.1317,
+  "hip_pitch": -0.1662,
+  "knee": -0.3442,
+  "ankle": -0.162
+ },
+ "commits": {
+  "rule": "fb1ffd5",
+  "scripts": "b2eba5b",
+  "sessions": "7033ba0",
+  "lab": "a020b58",
+  "frozen": "602500f"
+ }
+}

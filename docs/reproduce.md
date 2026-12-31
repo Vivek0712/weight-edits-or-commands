@@ -28,6 +28,8 @@ cd experiments
 
 `git status` should then show no change.
 
+`paper/build.sh` writes the numbers, the figures and `paper/main.pdf` from the stored results. It needs [uv](https://docs.astral.sh/uv) and [Tectonic](https://tectonic-typesetting.github.io).
+
 ## Run it again
 
 Set `EDIT_RESULTS` to an empty folder first, so that the stored results stay as they are. Finished runs are skipped.
@@ -48,7 +50,7 @@ LLM sessions ran on a laptop with an M4 Pro chip. Most searches ran on rented Li
 
 ## Commits
 
-This history was filtered from a private working repository that also holds another study and the paper draft. Order, dates and messages are kept; hashes are new. The seed files name the original commits:
+This history was filtered from a private working repository that also holds another study. The paper was added at the end, without its draft versions. Order, dates and messages are kept; hashes are new. The seed files name the original commits:
 
 | In the seed files | Here |
 |---|---|
