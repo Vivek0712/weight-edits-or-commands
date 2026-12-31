@@ -4,7 +4,7 @@ Code, analysis plans, LLM session logs, stored results and paper source for a st
 
 A small walking robot, MicroDuck, meets three situations its walking policy was not trained for: a bar at 19 cm, a sill of 20 mm and a sideways shove of 0.6 N s. We change the policy in two ways: by editing the weights of its first and last layers with 11 numbers, or by only setting the 13 commands it already accepts. A large language model (LLM) or an automatic search chooses the numbers. Every run may use at most 60 tries of 10 simulated starts.
 
-**Paper:** [paper/main.pdf](paper/main.pdf). **Earlier experiments:** [microduck-move-lab](https://github.com/Vivek0712/microduck-move-lab).
+**Paper:** [paper/main.pdf](paper/main.pdf). **Earlier experiments:** [open the demonstration](https://vivek0712.github.io/microduck-move-lab/) ([code](https://github.com/Vivek0712/microduck-move-lab)).
 
 ## Main results
 
